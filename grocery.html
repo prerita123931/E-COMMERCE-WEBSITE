@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grocery Products - PS MART</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:pink;
+}
+
+header{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+.search-box{
+    text-align:center;
+    margin:20px;
+}
+
+.search-box input{
+    width:50%;
+    padding:10px;
+    font-size:16px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.price{
+    color:green;
+    font-size:20px;
+    font-weight:bold;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin:5px;
+}
+
+.wishlist {
+    background: #ffc107;
+    color: black;
+}
+
+.cart{
+    background:#28a745;
+    color:white;
+}
+
+.info{
+    background:#007bff;
+    color:white;
+}
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🥫 PS MART Grocery Store</h1>
+</header>
+
+<div class="search-box">
+    <input type="text"
+    id="searchInput"
+    placeholder="Search Grocery Products..."
+    onkeyup="searchProducts()">
+</div>
+
+<div class="products">
+
+    <!-- Card 1 -->
+    <div class="card">
+        <img src="Screenshot (43).png" alt="Basmati Rice">
+        <h3>Basmati Rice</h3>
+        <p class="price">₹500</p>
+        <button class="wishlist" onclick="addWishlist('Basmati Rice', 500, 'Screenshot (43).png')">Wishlist ❤️</button>
+        <button class="cart" onclick="bookOrder('Basmati Rice', 500, 'Screenshot (43).png')">Add To Cart 🛒</button>
+        <button class="info" onclick="window.location.href='basmati rice.html'">Information</button>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+        <img src="Screenshot (44).png" alt="Oil">
+        <h3>Pure Sunflower oil </h3>
+        <p class="price">₹1000</p>
+        <button class="wishlist" onclick="addWishlist('Pure Sunflower Oil', 1000, 'Screenshot (44).png')">Wishlist ❤️</button>
+        <button class="cart" onclick="bookOrder('Pure Sunflower Oil', 1000, 'Screenshot (44).png')">Add To Cart 🛒</button>
+        <button class="info" onclick="window.location.href='Pure Sunflower Oil.html'">Information</button>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+        <img src="https://cdn.britannica.com/73/239573-050-E9A4DB36/sugar-cubes.jpg" alt="Sugar">
+        <h3>Sugar</h3>
+        <p class="price">₹60</p>
+        <button class="wishlist" onclick="addWishlist('Sugar', 60, 'https://cdn.britannica.com/73/239573-050-E9A4DB36/sugar-cubes.jpg')">Wishlist ❤️</button>
+        <button class="cart" onclick="bookOrder('Sugar', 60, 'https://cdn.britannica.com/73/239573-050-E9A4DB36/sugar-cubes.jpg')">Add To Cart 🛒</button>
+        <button class="info" onclick="window.location.href='Sugar.html'">Information</button>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card">
+        <img src="Screenshot (45).png" alt="Flour">
+        <h3>Pure Wheat Flour</h3>
+        <p class="price">₹450</p>
+        <button class="wishlist" onclick="addWishlist('Pure Wheat Flour',  450, 'Screenshot (45).png')">Wishlist ❤️</button>
+        <button class="cart" onclick="bookOrder('Pure Wheat Flour',  450, 'Screenshot (45).png')">Add To Cart 🛒</button>
+        <button class="info" onclick="window.location.href='Pure wheat flour.html'">Information</button>
+    </div>
+
+</div>
+
+<script>
+// Wishlist Logic
+function addWishlist(name, price, img){
+
+    let wishlist =
+    JSON.parse(localStorage.getItem("wishlist"))
+    || [];
+
+    wishlist.push({
+        name:name,
+        price:price,
+        img:img
+    });
+
+    localStorage.setItem(
+        "wishlist",
+        JSON.stringify(wishlist)
+    );
+
+    alert(name + " added to wishlist ❤️");
+}
+
+// Add to Cart Logic (Ab LocalStorage me save hoga backend ki jagah)
+function bookOrder(name, price, image) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let exists = cart.some(item => item.name === name);
+    
+    if (!exists) {
+        cart.push({ name: name, price: price, image: image, quantity: 1 });
+        localStorage.setItem("cart", JSON.stringify(cart));
+        alert(name + " Added To Cart 🛒");
+    } else {
+        alert(name + " is already in your cart!");
+    }
+}
+
+// Search Logic
+function searchProducts(){
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card=>{
+        let name = card.querySelector("h3").innerText.toLowerCase();
+        if(name.includes(input)){
+            card.style.display="block";
+        } else {
+            card.style.display="none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>

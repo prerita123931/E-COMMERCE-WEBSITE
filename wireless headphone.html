@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireless Headphones Details</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    padding: 30px;
+    background: pink;
+}
+
+.product{
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+img{
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+input, textarea{
+    width: 95%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+select {
+    padding: 10px;
+    font-size: 16px;
+    width: 100%;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+}
+
+button{
+    padding: 10px 15px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+    border: none;
+}
+
+.cart-btn {
+    background: #28a745;
+    color: white;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+#reviewList {
+    margin-top: 15px;
+}
+.flex-options {
+    display: flex;
+    gap: 15px;
+}
+.flex-options div {
+    flex: 1;
+}
+</style>
+</head>
+<body>
+
+<div class="product">
+
+    <img src="headphone.jpg" alt="Wireless Headphone">
+
+    <h2>Wireless Bluetooth Headphones</h2>
+
+    <h3>₹1,499</h3>
+
+    <p>
+        Experience crystal-clear sound with these Wireless Bluetooth Headphones.
+        Featuring powerful bass, noise isolation, and a comfortable over-ear design,
+        they are perfect for music, gaming, online meetings, and everyday use.
+        Enjoy long battery life and seamless wireless connectivity wherever you go.
+    </p>
+
+    <h3>Product Details</h3>
+    <ul>
+        <li><strong>Brand:</strong> Prerita Shrivastava Electronics</li>
+        <li><strong>Type:</strong> Wireless Bluetooth Headphones</li>
+        <li><strong>Connectivity:</strong> Bluetooth 5.3</li>
+        <li><strong>Battery Life:</strong> Up to 40 Hours</li>
+        <li><strong>Features:</strong> Deep Bass, Built-in Mic, Noise Isolation</li>
+        <li><strong>Country of Origin:</strong> India</li>
+    </ul>
+
+    <!-- 🌟 रंग और क्वांटिटी दोनों के ऑप्शंस -->
+    <div class="flex-options">
+        <div>
+            <label for="colorSelect"><strong>Select Color (रंग चुनें):</strong></label>
+            <select id="colorSelect">
+                <option value="Black" selected>Classic Black</option>
+                <option value="White">Elegant White</option>
+            </select>
+        </div>
+        <div>
+            <!-- 🌟 क्वांटिटी (मात्रा) का ड्रॉपडाउन ऑप्शन -->
+            <label for="quantitySelect"><strong>Quantity (मात्रा):</strong></label>
+            <select id="quantitySelect">
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </div>
+    </div>
+
+    <p style="color: black; font-weight: bold;"><strong>✔ In Stock</strong></p>
+    <p style="color: ghostwhite; font-weight: bold;"><strong>✔ In Stock</strong></p>
+    <p>Only 12 items left stock in black.</p>
+    <p>Only 14 items left stock in white.</p>
+
+    <h3>Key Features</h3>
+    <ul>
+        <li>✔ High-quality stereo sound with deep bass</li>
+        <li>✔ Up to 40 hours battery backup</li>
+        <li>✔ Bluetooth 5.3 for stable connection</li>
+        <li>✔ Comfortable over-ear cushions</li>
+        <li>✔ Built-in microphone for calls</li>
+    </ul>
+
+    <h3>Product Specification</h3>
+    <table border="1" cellpadding="10" style="width:100%; border-collapse:collapse; text-align: center;">
+        <tr><td>Type</td><td>Wireless Headphones</td></tr>
+        <tr><td>Connectivity</td><td>Bluetooth 5.3</td></tr>
+        <tr><td>Battery Life</td><td>Up to 40 Hours</td></tr>
+        <tr><td>Charging Time</td><td>2 Hours</td></tr>
+        <tr><td>Microphone</td><td>Built-in</td></tr>
+        <tr><td>Warranty</td><td>1 Year Manufacturer Warranty</td></tr>
+    </table>
+
+    <h3>Customer Rating</h3>
+    <p>⭐⭐⭐⭐⭐ (4.8/5)</p>
+
+    <h3>Customer Reviews</h3>
+    <p><strong>Rohit Sharma</strong> ⭐⭐⭐⭐⭐</p>
+    <p>Amazing sound quality and excellent battery backup. Perfect for daily use.</p>
+    <p><strong>Neha Gupta</strong> ⭐⭐⭐⭐☆</p>
+    <p>Very comfortable to wear for long hours and Bluetooth connectivity is stable.</p>
+
+    <!-- नया लाइव कस्टमर रिव्यू बॉक्स -->
+    <div id="reviewList"></div>
+
+    <input type="text" id="userName" placeholder="Your Name">
+    <br><br>
+    <textarea id="reviewInput" placeholder="Write your review" rows="3"></textarea>
+    <br>
+    <button style="background:#007bff; color:white;" onclick="saveReview()">Submit Review</button>
+
+    <h3>Delivery Information</h3>
+    <p>🚚 Free Delivery within 2-4 business days</p>
+    <p>🔄 Easy Return available within 7 days</p>
+
+    <!-- 🌟 कार्ट बटन जो रंग और क्वांटिटी दोनों सर्वर पर भेजेगा -->
+    <button class="cart-btn" onclick="bookOrder('Wireless Bluetooth Headphones')">🛒 Add To Cart / Book Order</button>
+</div>
+
+<script>
+loadReviews();
+
+// 🌟 आर्डर बुक करने का डायनेमिक फ़ंक्शन
+function bookOrder(productName){
+    let selectedColor = document.getElementById("colorSelect").value;
+    let selectedQty = document.getElementById("quantitySelect").value;
+
+    fetch("http://localhost:3000/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            product_name: productName,
+            size: selectedColor,  // कलर को 'size' कॉलम में भेज रहे हैं
+            quantity: selectedQty  // 🌟 क्वांटिटी भेजी जा रही है
+        })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message))
+    .catch(err => { console.error(err); alert("Order failed"); });
+}
+
+function saveReview(){
+    let name = document.getElementById("userName").value;
+    let review = document.getElementById("reviewInput").value;
+
+    if(name === "" || review === ""){
+        alert("Please enter your name and review");
+        return;
+    }
+
+    let reviews = JSON.parse(localStorage.getItem("headphoneReviews")) || [];
+    reviews.push({ name:name, review:review });
+    localStorage.setItem("headphoneReviews", JSON.stringify(reviews));
+
+    document.getElementById("userName").value = "";
+    document.getElementById("reviewInput").value = "";
+    loadReviews();
+}
+
+function loadReviews(){
+    let reviews = JSON.parse(localStorage.getItem("headphoneReviews")) || [];
+    let box = document.getElementById("reviewList");
+    if(!box) return;
+    box.innerHTML = "";
+
+    reviews.forEach(item => {
+        box.innerHTML += `
+        <div style="background:#f4f4f4; padding:10px; margin:10px 0; border-radius:8px; color: black;">
+            <strong>${item.name}</strong><br>
+            ⭐⭐⭐⭐⭐<br>
+            ${item.review}
+        </div>
+        `;
+    });
+}
+</script>
+</body>
+</html>

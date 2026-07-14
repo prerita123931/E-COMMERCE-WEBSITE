@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Wishlist - PS MART</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:pink;
+}
+
+header{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    margin-top:20px;
+}
+
+.wishlist-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.price{
+    color:green;
+    font-weight:bold;
+    font-size:18px;
+}
+
+button{
+    padding:10px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.cart-btn{
+    background:#28a745;
+    color:white;
+}
+
+.remove-btn{
+    background:red;
+    color:white;
+}
+
+.empty{
+    text-align:center;
+    font-size:22px;
+    margin-top:50px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>❤️ My Wishlist</h1>
+</header>
+
+<div class="container">
+
+    <div id="wishlistItems" class="wishlist-grid">
+    </div>
+
+</div>
+
+<script>
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+let box = document.getElementById("wishlistItems");
+function loadWishlist() {
+    if (wishlist.length === 0) {
+        box.innerHTML = `
+        <div class="empty">
+            Your Wishlist is Empty 😔
+        </div>`;
+        return;
+    }
+
+    box.innerHTML = "";
+
+    wishlist.forEach((item, index) => {
+        box.innerHTML += `
+        <div class="card">
+            <!-- यहाँ item.image का उपयोग किया गया है -->
+            <img src="${item.image}" alt="${item.name}">
+            <h3>${item.name}</h3>
+            <p class="price">₹${item.price}</p>
+            <button class="cart-btn" onclick="alert('${item.name} Added To Cart')">
+                Add To Cart
+            </button>
+            <button class="remove-btn" onclick="removeItem(${index})">
+                Remove
+            </button>
+        </div>
+        `;
+    });
+}
+function addWishlist(name, price, image) {
+    let newItem = {
+        name: name,
+        price: price,
+        image: image
+    };
+    let exists = wishlist.some(item => item.name === name);
+    
+    if (!exists) {
+        wishlist.push(newItem);
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        alert(`${name} Added To Wishlist ❤️`);
+        loadWishlist(); 
+    } else {
+        alert("This product is already in your wishlist!");
+    }
+}
+function removeItem(index) {
+    wishlist.splice(index, 1); 
+    localStorage.setItem("wishlist", JSON.stringify(wishlist)); 
+    loadWishlist(); 
+}
+loadWishlist();
+</script>
+
+
+</body>
+</html>

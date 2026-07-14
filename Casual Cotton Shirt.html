@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    padding:30px;
+    background:pink;
+}
+
+.product{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+img{
+    width:100%;
+    max-height:350px;
+    object-fit:cover;
+    border-radius: 8px;
+}
+
+button{
+    padding:10px 15px;
+    margin:5px 0;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.cart-btn {
+    background:#28a745;
+    color:white;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+select {
+    padding: 8px;
+    font-size: 16px;
+    width: 100%;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+input, textarea {
+    width: 95%;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#reviewList {
+    margin-top: 15px;
+}
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<div class="product">
+    <img src="Screenshot (46).png" alt="Shirt">
+    <h2>Casual Cotton Shirt</h2>
+    <h3>₹700</h3>
+
+    <p>A stylish and comfortable cotton shirt designed for everyday wear. Made with soft, breathable fabric and a modern fit for a smart casual look.</p>
+    
+    <h3>Product Details</h3>
+    <ul>
+        <li><strong>Brand:</strong> Prerita Shrivastav Fashion</li>
+        <li><strong>Material:</strong> 100% Premium Cotton</li>
+        <li><strong>Fit Type:</strong> Regular Fit</li>
+        <li><strong>Sleeve Type:</strong> Full Sleeve</li>
+        <li><strong>Collar Type:</strong> Spread Collar</li>
+        <li><strong>Pattern:</strong> Solid</li>
+        <li><strong>Color:</strong> Brown & white</li>
+        <li><strong>Suitable For:</strong> Men</li>
+    </ul>
+
+    <!-- 🌟 साइज़ चुनने का विकल्प -->
+    <label for="size"><strong>Select Size (साइज़ चुनें):</strong></label>
+    <select id="size">
+        <option value="S">S</option>
+        <option value="M" selected>M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="XXL">XXL</option>
+    </select>
+
+    <h3>Key Features</h3>
+    <ul>
+        <li>✔ Soft and breathable cotton fabric</li>
+        <li>✔ Comfortable for all-day wear</li>
+        <li>✔ Stylish and modern design</li>
+        <li>✔ Durable stitching for long-lasting use</li>
+        <li>✔ Easy to wash and maintain</li>
+        <li>✔ Perfect for casual and formal occasions</li>
+    </ul>
+
+    <h3>Product Specifications</h3>
+    <table border="1" cellpadding="10" style="width:100%; border-collapse:collapse;">
+        <tr><td>Fabric</td><td>Premium Cotton</td></tr>
+        <tr><td>Fit</td><td>Regular Fit</td></tr>
+        <tr><td>Sleeve</td><td>Full Sleeve</td></tr>
+        <tr><td>Collar</td><td>Spread Collar</td></tr>
+        <tr><td>Occasion</td><td>Casual, Office, Party Wear</td></tr>
+        <tr><td>Wash Care</td><td>Machine Wash</td></tr>
+    </table>
+
+    <h3>Customer Rating</h3>
+    <p>⭐⭐⭐⭐☆ (4.6/5)</p>
+
+    <h3>Customer Reviews</h3>
+    <p><strong>Rahul Sharma</strong> ⭐⭐⭐⭐⭐</p>
+    <p>Excellent fabric quality and perfect fitting. Very comfortable to wear.</p>
+    <p><strong>Amit Verma</strong> ⭐⭐⭐⭐☆</p>
+    <p>Good shirt for office and casual outings. Value for money.</p>
+
+    <!-- नया कस्टमर रिव्यू बॉक्स -->
+    <div id="reviewList"></div>
+
+    <input type="text" id="userName" placeholder="Your Name">
+    <textarea id="reviewInput" placeholder="Write your review" rows="3"></textarea>
+    <button style="background:#007bff; color:white;" onclick="saveReview()">Submit Review</button>
+
+    <h3>Delivery Information</h3>
+    <p>🚚 Free Delivery within 3-5 business days</p>
+    <p>🔄 7 Days Easy Return & Exchange</p>
+    <p>💳 Cash on Delivery Available</p>
+
+    <!-- 🌟 सुधार: यहाँ bookOrder फ़ंक्शन को बटन पर सही से जोड़ा गया है -->
+    <button class="cart-btn" onclick="bookOrder('Casual Cotton Shirt')">🛒 Add To Cart / Book Order</button>
+</div>
+
+<script>
+loadReviews();
+
+// 🌟 सुधार: यह फ़ंक्शन अब आज़ाद है और सही तरीके से काम करेगा
+function bookOrder(productName){
+    let selectedSize = document.getElementById("size").value;
+
+    fetch("http://localhost:3000/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            product_name: productName,
+            size: selectedSize // बैकएंड को शर्ट का साइज़ भेजा गया
+        })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message))
+    .catch(err => { console.error(err); alert("Order failed"); });
+}
+
+function saveReview(){
+    let name = document.getElementById("userName").value;
+    let review = document.getElementById("reviewInput").value;
+    if(!name || !review) { alert("Please fill both fields"); return; }
+
+    let reviews = JSON.parse(localStorage.getItem("shirtReviews")) || [];
+    reviews.push({ name: name, review: review });
+    localStorage.setItem("shirtReviews", JSON.stringify(reviews));
+    
+    document.getElementById("userName").value = "";
+    document.getElementById("reviewInput").value = "";
+    loadReviews();
+}
+
+function loadReviews(){
+    let reviews = JSON.parse(localStorage.getItem("shirtReviews")) || [];
+    let box = document.getElementById("reviewList");
+    box.innerHTML="";
+    reviews.forEach(item => {
+        box.innerHTML += `
+        <div style="background:#f4f4f4; padding:10px; margin:5px 0; border-radius:5px; color: black;">
+            <strong>${item.name}</strong><br>${item.review}
+        </div>`;
+    });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Watch Details</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    padding: 30px;
+    background: pink;
+}
+
+.product{
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+img{
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+input, textarea{
+    width: 95%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+select {
+    padding: 10px;
+    font-size: 16px;
+    width: 100%;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+}
+
+button{
+    padding: 10px 15px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+    border: none;
+}
+
+.cart-btn {
+    background: #28a745;
+    color: white;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+#reviewList {
+    margin-top: 15px;
+}
+.flex-options {
+    display: flex;
+    gap: 15px;
+}
+.flex-options div {
+    flex: 1;
+}
+</style>
+</head>
+<body>
+
+<div class="product">
+
+    <!-- Smart Watch ki image aur details -->
+    <img src="https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Smart Watch">
+
+    <h2>Advanced Fitness Smart Watch</h2>
+
+    <h3>₹3,000</h3>
+
+    <p>
+        Track your fitness and stay connected with this Advanced Fitness Smart Watch. 
+        Featuring a vibrant HD touch display, real-time heart rate monitoring, sleep tracking, 
+        and multiple sports modes, it is your perfect daily companion. 
+        Enjoy long-lasting battery life, smart notifications, and IP68 water resistance.
+    </p>
+
+    <h3>Product Details</h3>
+    <ul>
+        <li><strong>Brand:</strong> Prerita Shrivastava Electronics</li>
+        <li><strong>Type:</strong> Bluetooth Calling Smart Watch</li>
+        <li><strong>Display:</strong> 1.85" HD Touch Screen</li>
+        <li><strong>Battery Life:</strong> Up to 7 Days</li>
+        <li><strong>Features:</strong> Heart Rate, SpO2, Sleep Tracker, Smart Notifications</li>
+        <li><strong>Country of Origin:</strong> India</li>
+    </ul>
+
+    <!-- 🌟 रंग और क्वांटिटी दोनों के ऑप्शंस -->
+    <div class="flex-options">
+        <div>
+            <label for="colorSelect"><strong>Select Color (रंग चुनें):</strong></label>
+            <select id="colorSelect">
+                <option value="Black" selected>Active Black</option>
+                <option value="Blue">Ocean Blue</option>
+                <option value ="white">white</option>
+                <option value="brown">Brown</option>
+                <option value="pink">Pink</option>
+            </select>
+        </div>
+        <div>
+            <label for="quantitySelect"><strong>Quantity (मात्रा):</strong></label>
+            <select id="quantitySelect">
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </div>
+    </div>
+    <p style="color: Black; font-weight: bold;"><strong>✔ In Stock</strong></p>
+    <p style="color: blue; font-weight: bold;"><strong>✔ In Stock</strong></p>
+    <p style="color: pink; font-weight: bold;"><strong>✔ In Stock</strong></p>
+    <p style="color: brown; font-weight: bold;"><strong>✔ In Stock</strong></p>
+    <p style="color: skyblue; font-weight: bold;"><strong>✔ In Stock</strong></p>
+    <p style="color: whitesmoke; font-weight: bold;"><strong>✔ In Stock</strong></p>
+
+    
+    <h3>Key Features</h3>
+    <ul>
+        <li>✔ 1.85-inch full touch HD display for clear visibility</li>
+        <li>✔ Bluetooth calling support directly from the wrist</li>
+        <li>✔ 24/7 health tracking (Heart Rate, SpO2, Steps)</li>
+        <li>✔ IP68 Water and Dust Resistant</li>
+        <li>✔ Premium silicone strap for long-wearing comfort</li>
+    </ul>
+
+    <h3>Product Specification</h3>
+    <table border="1" cellpadding="10" style="width:100%; border-collapse:collapse; text-align: center;">
+        <tr><td>Display Type</td><td>HD Full Touch Screen</td></tr>
+        <tr><td>Connectivity</td><td>Bluetooth 5.2</td></tr>
+        <tr><td>Battery Life</td><td>Up to 7 Days (Normal Use)</td></tr>
+        <tr><td>Charging Type</td><td>Magnetic Charging</td></tr>
+        <tr><td>Water Resistance</td><td>IP68 Rating</td></tr>
+        <tr><td>Warranty</td><td>1 Year Manufacturer Warranty</td></tr>
+    </table>
+
+    <h3>Customer Rating</h3>
+    <p>⭐⭐⭐⭐⭐ (4.7/5)</p>
+
+    <h3>Customer Reviews</h3>
+    <p><strong>Rahul Verma</strong> ⭐⭐⭐⭐⭐</p>
+    <p>The display quality is awesome and the battery backup easily lasts a week. Bluetooth calling works flawlessly.</p>
+    <p><strong>Anjali Sharma</strong> ⭐⭐⭐⭐☆</p>
+    <p>Very lightweight and tracking is quite accurate. The companion app is also easy to use.</p>
+
+    <!-- live customer review box -->
+    <div id="reviewList"></div>
+
+    <input type="text" id="userName" placeholder="Your Name">
+    <br><br>
+    <textarea id="reviewInput" placeholder="Write your review" rows="3"></textarea>
+    <br>
+    <button style="background:#007bff; color:white;" onclick="saveReview()">Submit Review</button>
+
+    <h3>Delivery Information</h3>
+    <p>🚚 Free Express Delivery within 2-3 business days</p>
+    <p>🔄 Easy Return available within 7 days</p>
+
+    <!-- कार्ट बटन -->
+    <button class="cart-btn" onclick="bookOrder('Advanced Fitness Smart Watch')">🛒 Add To Cart / Book Order</button>
+</div>
+
+<script>
+loadReviews();
+
+function bookOrder(productName){
+    let selectedColor = document.getElementById("colorSelect").value;
+    let selectedQty = document.getElementById("quantitySelect").value;
+
+    fetch("http://localhost:3000/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            product_name: productName,
+            size: selectedColor,  
+            quantity: selectedQty  
+        })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message))
+    .catch(err => { console.error(err); alert("Order failed"); });
+}
+
+function saveReview(){
+    let name = document.getElementById("userName").value;
+    let review = document.getElementById("reviewInput").value;
+
+    if(name === "" || review === ""){
+        alert("Please enter your name and review");
+        return;
+    }
+
+    // Smart Watch ke liye alag local storage key (watchReviews) use ki hai
+    let reviews = JSON.parse(localStorage.getItem("watchReviews")) || [];
+    reviews.push({ name:name, review:review });
+    localStorage.setItem("watchReviews", JSON.stringify(reviews));
+
+    document.getElementById("userName").value = "";
+    document.getElementById("reviewInput").value = "";
+    loadReviews();
+}
+
+function loadReviews(){
+    let reviews = JSON.parse(localStorage.getItem("watchReviews")) || [];
+    let box = document.getElementById("reviewList");
+    if(!box) return;
+    box.innerHTML = "";
+
+    reviews.forEach(item => {
+        box.innerHTML += `
+        <div style="background:#f4f4f4; padding:10px; margin:10px 0; border-radius:8px; color: black;">
+            <strong>${item.name}</strong><br>
+            ⭐⭐⭐⭐⭐<br>
+            ${item.review}
+        </div>
+        `;
+    });
+}
+</script>
+</body>
+</html>

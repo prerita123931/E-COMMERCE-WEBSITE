@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    padding:30px;
+    background:pink;
+}
+
+.product{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+img{
+    width:100%;
+    max-height:350px;
+    object-fit:cover;
+    border-radius: 8px;
+}
+
+button{
+    padding:10px 15px;
+    margin:5px 0;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.cart-btn {
+    background:#28a745;
+    color:white;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+select {
+    padding: 8px;
+    font-size: 16px;
+    width: 100%;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+input, textarea {
+    width: 95%;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#reviewList {
+    margin-top: 15px;
+}
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<div class="product">
+
+    <img src="Screenshot (49).png" alt="Top">
+
+    <h2>Floral Summer Top</h2>
+
+    <h3>₹550</h3>
+
+    <p>
+       Stay stylish and comfortable with this Floral Summer Top, designed for modern women who love fashion and comfort. Featuring a beautiful floral print and lightweight fabric, this top is perfect for casual outings, college, shopping trips, vacations, and everyday wear. Its trendy design adds a fresh and elegant touch to your wardrobe
+    </p>
+    
+    <h3>Product Details</h3>
+    <ul>
+        <li><strong>Brand:</strong> Prerita Shrivastava Fashion</li>
+        <li><strong>Material:</strong> Premium Cotton Blend</li>
+        <li><strong>Fit Type:</strong> Regular Fit</li>
+        <li><strong>Sleeve Type:</strong> Half Sleeve</li>
+        <li><strong>Neck Type:</strong> V-Shape Neck</li>
+        <li><strong>Pattern:</strong> Floral Print</li>
+        <li><strong>Color:</strong> brown Floral</li>
+        <li><strong>Available Sizes:</strong> S, M, L, XL, XXL</li>
+        <li><strong>Suitable For:</strong> girls</li>
+    </ul>
+
+    <!-- 🌟 साइज़ चुनने का विकल्प -->
+    <label for="size"><strong>Select Size (साइज़ चुनें):</strong></label>
+    <select id="size">
+        <option value="S">S</option>
+        <option value="M" selected>M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="XXL">XXL</option>
+    </select>
+
+
+    <h3>Key Features</h3>
+    <ul>
+        <li>✔ Elegant floral print design for a trendy look</li>
+        <li>✔ Soft and skin-friendly fabric for maximum comfort</li>
+        <li>✔ Lightweight material ideal for hot summer days</li>
+        <li>✔ Breathable fabric keeps you cool and fresh</li>
+        <li>✔ Perfect for casual outings, college, shopping, and travel</li>
+        <li>✔ Durable stitching for long-lasting wear</li>
+        <li>✔ Easy to wash and wrinkle-resistant fabric</li>
+        <li>✔ Stylish fit that pairs well with jeans, skirts, and trousers</li>
+    </ul>
+
+    <h3>Product Specifications</h3>
+    <table border="1" cellpadding="10" style="width:100%; border-collapse:collapse;">
+        <tr><td>Fabric</td><td>Cotton Blend</td></tr>
+        <tr><td>Fit</td><td>Regular Fit</td></tr>
+        <tr><td>Pattern</td><td>Floral Printed</td></tr>
+        <tr><td>Occasion</td><td>Casual, Travel, Daily Wear</td></tr>
+        <tr><td>Wash Care</td><td>Machine Wash</td></tr>
+    </table>
+
+    <h3>Customer Rating</h3>
+    <p>⭐⭐⭐⭐☆ (4.6/5)</p>
+
+    <h3>Customer Reviews</h3>
+    <p><strong>Ananya Gupta</strong> ⭐⭐⭐⭐⭐</p>
+    <p>Very pretty top with soft fabric. Perfect for summer outings.</p>
+    <p><strong>Sneha Verma</strong> ⭐⭐⭐⭐☆</p>
+    <p>Beautiful print and comfortable fitting. Looks exactly like the picture.</p>
+
+    <!-- नया कस्टमर रिव्यू बॉक्स -->
+    <div id="reviewList"></div>
+
+    <input type="text" id="userName" placeholder="Your Name">
+    <textarea id="reviewInput" placeholder="Write your review" rows="3"></textarea>
+    <button style="background:#007bff; color:white;" onclick="saveReview()">Submit Review</button>
+
+    <h3>Delivery Information</h3>
+    <p>🚚 Free Delivery within 3-5 business days</p>
+    <p>🔄 7 Days Easy Return & Exchange</p>
+    <p>💳 Cash on Delivery Available</p>
+
+    <!-- 🌟 सुधार: यहाँ bookOrder फ़ंक्शन को बटन पर जोड़ दिया गया है ताकि साइज सर्वर पर जा सके -->
+    <button class="cart-btn" onclick="bookOrder('Floral Summer Top')">🛒 Add To Cart / Book Order</button>
+</div>
+
+<script>
+loadReviews();
+
+// 🌟 ऑर्डर बुक करने का सही फ़ंक्शन (साइज़ के साथ)
+function bookOrder(productName){
+    let selectedSize = document.getElementById("size").value;
+
+    fetch("http://localhost:3000/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            product_name: productName,
+            size: selectedSize // बैकएंड डेटाबेस को साइज़ भेजा गया
+        })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message))
+    .catch(err => { console.error(err); alert("Order failed"); });
+}
+
+function saveReview(){
+    let name = document.getElementById("userName").value;
+    let review = document.getElementById("reviewInput").value;
+    if(!name || !review) { alert("Please fill both fields"); return; }
+
+    // सुधार: इस पेज के लिए अलग लोकल स्टोरेज की (topReviews) का इस्तेमाल किया गया
+    let reviews = JSON.parse(localStorage.getItem("topReviews")) || [];
+    reviews.push({ name: name, review: review });
+    localStorage.setItem("topReviews", JSON.stringify(reviews));
+    
+    document.getElementById("userName").value = "";
+    document.getElementById("reviewInput").value = "";
+    loadReviews();
+}
+
+function loadReviews(){
+    let reviews = JSON.parse(localStorage.getItem("topReviews")) || [];
+    let box = document.getElementById("reviewList");
+    box.innerHTML="";
+    reviews.forEach(item => {
+        box.innerHTML += `
+        <div style="background:#f4f4f4; padding:10px; margin:5px 0; border-radius:5px; color: black;">
+            <strong>${item.name}</strong><br>${item.review}
+        </div>`;
+    });
+}
+</script>
+</body>
+</html>

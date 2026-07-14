@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electronics - PS MART</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    background:pink;
+}
+
+header{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+.search-box{
+    text-align:center;
+    margin:20px;
+}
+
+.search-box input{
+    width:50%;
+    padding:10px;
+    font-size:16px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.price{
+    color:green;
+    font-weight:bold;
+    font-size:20px;
+}
+
+button{
+    padding:10px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.cart{
+    background:#28a745;
+    color:white;
+}
+
+.info{
+    background:#007bff;
+    color:white;
+}
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎧 PS MART Electronics</h1>
+</header>
+
+<div class="search-box">
+    <input type="text"
+    id="searchInput"
+    placeholder="Search Electronics..."
+    onkeyup="searchProducts()">
+</div>
+<div class="products">
+
+    <div class="card">
+        <img src="Screenshot (50).png" alt="Microwave">
+
+        <h3>Microwave Oven</h3>
+
+        <p class="price">₹8,499</p>
+
+        <button class="wishlist"
+        onclick="addWishlist('Microwave Oven',6000,'Screenshot (50).png')">
+        Wishlist
+        </button>
+
+        <button class="cart"
+        onclick="bookOrder('Microwave Oven')">
+        Add To Cart
+        </button>
+
+        <button class="info"
+        onclick="window.location.href='Microwave Oven.html'">
+        Information
+        </button>
+    </div>
+
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDHy-7zsO3aiIDyDnFUQBcMT_SlTMdZvswm5M4MFQX_A&s=10" alt="Kettle">
+
+        <h3>Electric Kettle</h3>
+
+        <p class="price">₹900</p>
+
+        <button class="wishlist"
+        onclick="addWishlist('Electric Kettle',900,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDHy-7zsO3aiIDyDnFUQBcMT_SlTMdZvswm5M4MFQX_A&s=10')">
+        Wishlist
+        </button>
+
+        <button class="cart"
+        onclick="bookOrder('Electric Kettle')">
+        Add To Cart
+        </button>
+        <button class="info"
+        onclick="window.location.href='Kettle.html'">
+        Information
+        </button>
+    </div>
+
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfIVGCGv9S6M_LFZF99Jyxy7_f-wxgeWY6hP09Lr95ow&s=10" alt="Mixer">
+
+        <h3>Mixer Grinder</h3>
+
+        <p class="price">₹2500</p>
+
+        <button class="wishlist"
+        onclick="addWishlist('Mixer Grinder',2500,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfIVGCGv9S6M_LFZF99Jyxy7_f-wxgeWY6hP09Lr95ow&s=10')">
+        Wishlist
+        </button>
+
+        <button class="cart"
+        onclick="bookOrder('Mixer Grinder')">
+        Add To Cart
+        </button>
+        <button class="info"
+        onclick="window.location.href='Mixer Grinder.html'">
+        Information
+        </button>
+    </div>
+
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3qkUVnai6frj16sLGQs12SiZ_Pa65w2GIboqgdrN2Fw&s=10" alt="Induction">
+
+        <h3>Induction Cooktop</h3>
+
+        <p class="price">₹2200</p>
+
+        <button class="wishlist"
+        onclick="addWishlist('Induction Cooktop',2200,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3qkUVnai6frj16sLGQs12SiZ_Pa65w2GIboqgdrN2Fw&s=10')">
+        Wishlist
+        </button>
+        <button class="cart"
+        onclick="bookOrder('Induction Cooktop')">
+        Add To Cart
+        </button>
+        <button class="info"
+        onclick="window.location.href='Induction.html'">
+        Information
+        </button>
+    </div>
+
+</div>
+<script>
+
+function addWishlist(name, price, img){
+
+    let wishlist =
+    JSON.parse(localStorage.getItem("wishlist"))
+    || [];
+
+    wishlist.push({
+        name:name,
+        price:price,
+        img:img
+    });
+
+    localStorage.setItem(
+        "wishlist",
+        JSON.stringify(wishlist)
+    );
+
+    alert(name + " added to wishlist ❤️");
+}
+
+function bookOrder(productName){
+
+    fetch("http://localhost:3000/order",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            product_name:productName
+        })
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        alert(data.message);
+    })
+    .catch(err=>{
+        alert("Order Failed");
+    });
+}
+
+</script>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fashion Products - PS MART</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    background:pink;
+}
+
+header{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+.search-box{
+    text-align:center;
+    margin:20px;
+}
+
+.search-box input{
+    width:50%;
+    padding:10px;
+    font-size:16px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.price{
+    color:green;
+    font-size:20px;
+    font-weight:bold;
+}
+
+button{
+    padding:10px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.cart{
+    background:#28a745;
+    color:white;
+}
+
+.info{
+    background:#007bff;
+    color:white;
+}
+.wishlist {
+    background: #ffc107;
+    color: black;
+}
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>👕 PS MART Fashion Store</h1>
+</header>
+
+<div class="search-box">
+    <input type="text"
+    id="searchInput"
+    placeholder="Search Fashion Products..."
+    onkeyup="searchProducts()">
+</div>
+
+<div class="products">
+    <div class="card">
+        <img src="Screenshot (46).png" alt="shirt">
+        <h3>Casual Cotton Shirt</h3>
+        <p class="price">₹700</p>
+        <button class="wishlist" onclick="addWishlist('Casual Cotton Shirt', 700, 'Screenshot (46).png')">
+        Wishlist
+        </button>
+        <button class="cart" onclick="bookOrder('Casual Cotton Shirt')">
+        Add To Cart
+        </button>
+        <button class="info" onclick="window.location.href='Casual Cotton Shirt.html'">
+        Information
+        </button>
+    </div>
+    <div class="card">
+        <img src="Screenshot (47).png" alt="jeans">
+        <h3>Slim Fit Denim Jeans</h3>
+        <p class="price">₹700</p>
+        <button class="wishlist" onclick="addWishlist('Slim Fit Denim Jeans', 700, 'Screenshot (47).png')">
+        Wishlist
+        </button>
+        <button class="cart" onclick="bookOrder('Slim Fit Denim Jeans')">
+        Add To Cart
+        </button>
+        <button class="info" onclick="window.location.href='Slim Fit Denim Jeans.html'">
+        Information
+        </button>
+    </div>
+    
+
+    <div class="card">
+        <img src="Screenshot (48).png" alt="kurti">
+        <h3>Ethnic Kurti Set</h3>
+         <p class="price">₹4000</p>
+        <button class="wishlist" onclick="addWishlist('Ethnic Kurti Set', 1200, 'Screenshot (48).png')">
+        Wishlist
+        </button>
+        <button class="cart" onclick="bookOrder('Ethnic Kurti Set')">
+        Add To Cart
+        </button>
+        <button class="info" onclick="window.location.href='Ethnic Kurti Set.html'">
+        Information
+        </button>
+    </div>
+     <div class="card">
+        <img src="Screenshot (49).png" alt="top">
+        <h3>Floral Summer Top</h3>
+         <p class="price">₹550</p>
+        <button class="wishlist" onclick="addWishlist('Floral Summer Top', 550, 'Screenshot (49).png')">
+        Wishlist
+        </button>
+        <button class="cart" onclick="bookOrder('Floral Summer Top')">
+        Add To Cart
+        </button>
+        <button class="info" onclick="window.location.href='Floral Summer Top.html'">
+        Information
+        </button>
+    </div>
+
+</div>
+
+<script>
+
+function searchProducts(){
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        let product = card.querySelector("h3").innerText.toLowerCase();
+        if(product.includes(input)){
+            card.style.display="block";
+        }else{
+            card.style.display="none";
+        }
+    });
+}
+
+function addWishlist(name, price, img){
+
+    let wishlist =
+    JSON.parse(localStorage.getItem("wishlist"))
+    || [];
+
+    wishlist.push({
+        name:name,
+        price:price,
+        img:img
+    });
+
+    localStorage.setItem(
+        "wishlist",
+        JSON.stringify(wishlist)
+    );
+
+    alert(name + " added to wishlist ❤️");
+}
+
+function bookOrder(productName){
+    // बिना सर्वर के चेक करने के लिए अलर्ट
+    alert(productName + " joined to add to cart page...");
+
+    fetch("http://localhost:3000/order",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            product_name:productName
+        })
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        alert(data.message);
+    })
+    .catch(err=>{
+        console.error("Error:", err);
+        alert("Order Failed: क्या आपका Node.js सर्वर पोर्ट 3000 पर चल रहा है?");
+    });
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electric Kettle Details</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    padding: 30px;
+    background: pink;
+}
+
+.product{
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+img{
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+input, textarea{
+    width: 95%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+select {
+    padding: 10px;
+    font-size: 16px;
+    width: 100%;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+}
+
+button{
+    padding: 10px 15px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+    border: none;
+}
+
+.cart-btn {
+    background: #28a745;
+    color: white;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+#reviewList {
+    margin-top: 15px;
+}
+.flex-options {
+    display: flex;
+    gap: 15px;
+}
+.flex-options div {
+    flex: 1;
+}
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<div class="product">
+
+    <!-- Electric Kettle ki working Unsplash image -->
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDHy-7zsO3aiIDyDnFUQBcMT_SlTMdZvswm5M4MFQX_A&s=10" alt="Electric Kettle">
+
+    <h2>1.5L Stainless Steel Electric Kettle</h2>
+
+    <h3>₹900</h3>
+
+    <p>
+        Boil water, make tea, coffee, or instant noodles in minutes with this Premium Electric Kettle. 
+        Featuring a durable stainless steel body, rapid boil technology, and automatic shut-off feature, 
+        it ensures both speed and safety. Its 360-degree swivel base and ergonomic handle make serving effortless.
+    </p>
+
+    <h3>Product Details</h3>
+    <ul>
+        <li><strong>Brand:</strong> Prerita Shrivastava Electronics</li>
+        <li><strong>Type:</strong> Cordless Electric Kettle</li>
+        <li><strong>Capacity:</strong> 1.5 Litres</li>
+        <li><strong>Power:</strong> 1500W Rapid Heating</li>
+        <li><strong>Material:</strong> Food-Grade Stainless Steel</li>
+        <li><strong>Country of Origin:</strong> India</li>
+    </ul>
+
+    <!-- 🌟 रंग और क्वांटिटी दोनों के ऑप्शंस -->
+    <div class="flex-options">
+        <div>
+            <!-- Aapke bataye gaye dono rang yahan add kar diye hain -->
+            <label for="colorSelect"><strong>Select Color (रंग चुनें):</strong></label>
+            <select id="colorSelect">
+                <option value="Silver" selected>Classic Silver</option>
+                <option value="Black">Matte Black</option>
+            </select>
+        </div>
+        <div>
+            <label for="quantitySelect"><strong>Quantity (मात्रा):</strong></label>
+            <select id="quantitySelect">
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </div>
+    </div>
+
+    <p style="color: silver; font-weight: bold;"><strong>✔ In Stock</strong></p>
+    <p style="color: black; font-weight: bold;"><strong>✔ In Stock</strong></p>
+    <p>Available in Silver and Black. Ships within 24 hours.</p>
+
+    <h3>Key Features</h3>
+    <ul>
+        <li>✔ 1500 Watts power for ultra-fast boiling</li>
+        <li>✔ Automatic shut-off and boil-dry protection for safety</li>
+        <li>✔ 360-degree detachable power base for cordless convenience</li>
+        <li>✔ LED light indicator to show heating status</li>
+        <li>✔ Cool-touch handle prevents accidental burns</li>
+    </ul>
+
+    <h3>Product Specification</h3>
+    <table border="1" cellpadding="10" style="width:100%; border-collapse:collapse; text-align: center;">
+        <tr><td>Body Material</td><td>Stainless Steel + ABS Plastic</td></tr>
+        <tr><td>Power Consumption</td><td>1500W (230V AC)</td></tr>
+        <tr><td>Capacity</td><td>1.5 Litres</td></tr>
+        <tr><td>Base Type</td><td>360-Degree Swivel Base</td></tr>
+        <tr><td>Safety Features</td><td>Auto Shut-Off & Overheat Protection</td></tr>
+        <tr><td>Warranty</td><td>1 Year Manufacturer Warranty</td></tr>
+    </table>
+
+    <h3>Customer Rating</h3>
+    <p>⭐⭐⭐⭐⭐ (4.5/5)</p>
+
+    <h3>Customer Reviews</h3>
+    <p><strong>Ramesh Kumar</strong> ⭐⭐⭐⭐⭐</p>
+    <p>Boils water super fast! Very helpful for making morning green tea. Classic Silver look fits my kitchen perfectly.</p>
+    <p><strong>Preeti Singh</strong> ⭐⭐⭐⭐☆</p>
+    <p>The automatic cut-off feature works perfectly. Body gets a bit hot, but the handle stays completely cool.</p>
+
+    <!-- Live customer review box -->
+    <div id="reviewList"></div>
+
+    <input type="text" id="userName" placeholder="Your Name">
+    <br><br>
+    <textarea id="reviewInput" placeholder="Write your review" rows="3"></textarea>
+    <br>
+    <button style="background:#007bff; color:white;" onclick="saveReview()">Submit Review</button>
+
+    <h3>Delivery Information</h3>
+    <p>🚚 Free Fast Delivery within 2-4 business days</p>
+    <p>🔄 Easy Return available within 7 days</p>
+
+    <!-- कार्ट बटन -->
+    <button class="cart-btn" onclick="bookOrder('1.5L Electric Kettle')">🛒 Add To Cart / Book Order</button>
+</div>
+
+<script>
+loadReviews();
+
+function bookOrder(productName){
+    let selectedColor = document.getElementById("colorSelect").value;
+    let selectedQty = document.getElementById("quantitySelect").value;
+
+    fetch("http://localhost:3000/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            product_name: productName,
+            size: selectedColor,  // Color ko size parameter me bhej rahe hain
+            quantity: selectedQty  
+        })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message))
+    .catch(err => { console.error(err); alert("Order failed"); });
+}
+
+function saveReview(){
+    let name = document.getElementById("userName").value;
+    let review = document.getElementById("reviewInput").value;
+
+    if(name === "" || review === ""){
+        alert("Please enter your name and review");
+        return;
+    }
+
+    // Electric Kettle ke liye alag local storage key (kettleReviews) use ki hai
+    let reviews = JSON.parse(localStorage.getItem("kettleReviews")) || [];
+    reviews.push({ name:name, review:review });
+    localStorage.setItem("kettleReviews", JSON.stringify(reviews));
+
+    document.getElementById("userName").value = "";
+    document.getElementById("reviewInput").value = "";
+    loadReviews();
+}
+
+function loadReviews(){
+    let reviews = JSON.parse(localStorage.getItem("kettleReviews")) || [];
+    let box = document.getElementById("reviewList");
+    if(!box) return;
+    box.innerHTML = "";
+
+    reviews.forEach(item => {
+        box.innerHTML += `
+        <div style="background:#f4f4f4; padding:10px; margin:10px 0; border-radius:8px; color: black;">
+            <strong>${item.name}</strong><br>
+            ⭐⭐⭐⭐⭐<br>
+            ${item.review}
+        </div>
+        `;
+    });
+}
+</script>
+</body>
+</html>

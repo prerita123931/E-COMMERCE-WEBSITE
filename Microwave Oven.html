@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    padding:30px;
+    background:pink;
+}
+
+.product{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+img{
+    width:100%;
+    max-height:350px;
+    object-fit:cover;
+    border-radius: 8px;
+}
+
+button{
+    padding:10px 15px;
+    margin:5px 0;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.cart-btn {
+    background:#28a745;
+    color:white;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+select {
+    padding: 10px;
+    font-size: 16px;
+    width: 100%;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+}
+
+input, textarea {
+    width: 95%;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#reviewList {
+    margin-top: 15px;
+}
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<div class="product">
+
+    <img src="Screenshot (50).png" alt="Microwave">
+
+    <h2>Microwave Oven</h2>
+
+    <h3>₹8,499</h3>
+
+    <p>
+       Simplify your kitchen time with a microwave oven that perfectly balances power and intelligence. Equipped with multi-stage cooking features, precise temperature control, and a durable, easy-to-clean interior, it eliminates the guesswork from your recipes. Safe, reliable, and highly efficient, this appliance is the ultimate tool for healthy, hassle-free everyday cooking.
+    </p>
+    
+    <h3>Product Details</h3>
+    <ul>
+        <li><strong>Brand:</strong> Prerita Shrivastava Home Appliances</li>
+        <li><strong>Type:</strong> Solo Microwave Oven</li>
+        <li><strong>Capacity:</strong> 20 Liters</li>
+        <li><strong>Power Consumption:</strong> 800 Watts</li>
+        <li><strong>Features:</strong> Auto Cook Menu, Defrost Function, Timer Control</li>
+        <li><strong>Color:</strong> gray</li>
+        <li><strong>Country of Origin:</strong> India</li>
+    </ul>
+
+    <!-- 🌟 इलेक्ट्रॉनिक्स के लिए वारंटी चुनने का विकल्प -->
+    <label for="warrantySelect"><strong>Select Warranty Plan (वारंटी प्लान चुनें):</strong></label>
+    <select id="warrantySelect">
+        <option value="1 Year Standard" selected>1 Year Standard Manufacturer Warranty (Free)</option>
+        <option value="2 Year Extended">2 Year Extended Warranty (+ ₹999)</option>
+    </select>
+
+    <h3>Key Features</h3>
+    <ul>
+        <li>✔ 20L Capacity suitable for small families</li>
+        <li>✔ Quick and even heating technology</li>
+        <li>✔ Multiple Auto Cook Menu options</li>
+        <li>✔ Easy-to-use digital control panel</li>
+        <li>✔ Defrost function for frozen food</li>
+    </ul>
+
+    <h3>Product Specifications</h3>
+    <table border="1" cellpadding="10" style="width:100%; border-collapse:collapse;">
+        <tr><td>Type</td><td>Solo Microwave Oven</td></tr>
+        <tr><td>Capacity</td><td>20 Liters</td></tr>
+        <tr><td>Power Output</td><td>800 Watts</td></tr>
+        <tr><td>Control Type</td><td>Touch Control Panel</td></tr>
+        <tr><td>Defrost Function</td><td>Yes</td></tr>
+        <tr><td>Warranty</td><td>1 Year Manufacturer Warranty</td></tr>
+    </table>
+
+    <h3>Customer Rating</h3>
+    <p>⭐⭐⭐⭐⭐ (4.7/5)</p>
+
+    <h3>Customer Reviews</h3>
+    <p><strong>Rahul Sharma</strong> ⭐⭐⭐⭐⭐</p>
+    <p>The microwave oven works perfectly and heats food quickly. Very easy to use.</p>
+    <p><strong>Priya Verma</strong> ⭐⭐⭐⭐☆</p>
+    <p>Good build quality and useful auto-cook features. Worth the price.</p>
+    <p><strong>Amit Gupta</strong> ⭐⭐⭐⭐⭐</p>
+    <p>Excellent performance and stylish design. Great for everyday cooking and reheating.</p>
+    <p><strong>Neha Singh</strong> ⭐⭐⭐⭐☆</p>
+    <p>The defrost function is very helpful, and the controls are simple to understand.</p>
+
+    <!-- नया कस्टमर रिव्यू बॉक्स जो स्क्रीन पर लाइव रिव्यू दिखाएगा -->
+    <div id="reviewList"></div>
+
+    <input type="text" id="userName" placeholder="Your Name">
+    <textarea id="reviewInput" placeholder="Write your review" rows="3"></textarea>
+    <button style="background:#007bff; color:white;" onclick="saveReview()">Submit Review</button>
+
+    <h3>Delivery Information</h3>
+    <p>🚚 Free Delivery within 2-4 business days</p>
+    <p>🔄 Easy Return available within 7 days</p>
+
+    <!-- 🌟 कार्ट बटन जो सही फ़ंक्शन को कॉल करेगा -->
+    <button class="cart-btn" onclick="bookOrder('Microwave Oven')">🛒 Add To Cart / Book Order</button>
+</div>
+
+<script>
+loadReviews();
+
+// ऑर्डर बुक करने का फ़ंक्शन जो चुने हुए वारंटी प्लान को बैकएंड पर भेजेगा
+function bookOrder(productName){
+    let selectedWarranty = document.getElementById("warrantySelect").value;
+
+    fetch("http://localhost:3000/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            product_name: productName,
+            size: selectedWarranty // बैकएंड में बने 'size' कॉलम में ही वारंटी का टेक्स्ट सेव हो जाएगा
+        })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message))
+    .catch(err => { console.error(err); alert("Order failed"); });
+}
+
+function saveReview(){
+    let name = document.getElementById("userName").value;
+    let review = document.getElementById("reviewInput").value;
+    if(!name || !review) { alert("Please fill both fields"); return; }
+
+    // सुधार: माइक्रोवेव के लिए अलग लोकल स्टोरेज की (microwaveReviews) का उपयोग किया गया
+    let reviews = JSON.parse(localStorage.getItem("microwaveReviews")) || [];
+    reviews.push({ name: name, review: review });
+    localStorage.setItem("microwaveReviews", JSON.stringify(reviews));
+    
+    document.getElementById("userName").value = "";
+    document.getElementById("reviewInput").value = "";
+    loadReviews();
+}
+
+function loadReviews(){
+    let reviews = JSON.parse(localStorage.getItem("microwaveReviews")) || [];
+    let box = document.getElementById("reviewList");
+    if(!box) return;
+    box.innerHTML="";
+    reviews.forEach(item => {
+        box.innerHTML += `
+        <div style="background:#f4f4f4; padding:10px; margin:5px 0; border-radius:5px; color: black;">
+            <strong>${item.name}</strong><br>${item.review}
+        </div>`;
+    });
+}
+</script>
+</body>
+</html>

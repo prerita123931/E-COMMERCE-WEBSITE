@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PS MART Cart History</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    padding:20px;
+
+    background:url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsl3hxw9ThHdVFurw6gT-bfMu9VT1wJkw0KxZmGvCN2w&s=10");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+.container{
+    background:rgba(255,255,255,0.95);
+    padding:20px;
+    border-radius:15px;
+    max-width:1100px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#222;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th{
+    background:#222;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border:1px solid #ddd;
+}
+
+.summary{
+    display:flex;
+    justify-content:space-around;
+    margin-top:20px;
+    flex-wrap:wrap;
+}
+
+.box{
+    background:#f8f8f8;
+    padding:15px;
+    border-radius:10px;
+    width:250px;
+    text-align:center;
+    margin:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+canvas{
+    margin-top:30px;
+    background:white;
+    border-radius:10px;
+    padding:10px;
+}
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🛒 PS MART Order History</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Product Name</th>
+            <th>Price</th>
+            <th>Date & Time</th>
+        </tr>
+    </thead>
+
+    <tbody id="cartTable">
+
+    </tbody>
+</table>
+
+<div class="summary">
+
+    <div class="box">
+        <h2>Total Orders</h2>
+        <h1 id="totalOrders">0</h1>
+    </div>
+
+    <div class="box">
+        <h2>Total Amount</h2>
+        <h1>₹<span id="totalAmount">0</span></h1>
+    </div>
+
+</div>
+
+<canvas id="myChart"></canvas>
+
+</div>
+<script>
+// LocalStorage se data read karna
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let table = document.getElementById("cartTable");
+let totalAmount = 0;
+
+// Year-by-Year data calculate karne ke liye objects
+let yearlyOrders = {};
+let yearlyAmount = {};
+
+// Table data fill karna aur Year wise data jama karna
+cart.forEach(item => {
+    let cleanPrice = Number(String(item.price).replace(/[^0-9.-]+/g,"")) || 0;
+    totalAmount += cleanPrice;
+
+    // Date ko safe check karna aur usme se saal (Year) nikalna
+    let itemDateStr = item.date ? item.date : new Date().toLocaleString();
+    
+    // Simple logic: text me se 4 digit ka year (jaise 2024, 2025, 2026) nikalna
+    let yearMatch = itemDateStr.match(/\b(20\d{2})\b/);
+    let itemYear = yearMatch ? yearMatch[1] : new Date().getFullYear().toString();
+
+    // Year-wise Orders count karna
+    yearlyOrders[itemYear] = (yearlyOrders[itemYear] || 0) + 1;
+    
+    // Year-wise Amount jodna
+    yearlyAmount[itemYear] = (yearlyAmount[itemYear] || 0) + cleanPrice;
+
+    table.innerHTML += `
+    <tr>
+        <td>${item.name}</td>
+        <td>₹${cleanPrice}</td>
+        <td>${itemDateStr}</td>
+    </tr>
+    `;
+});
+
+// Summary display update karna
+document.getElementById("totalOrders").innerText = cart.length;
+document.getElementById("totalAmount").innerText = totalAmount;
+
+// Graph ke liye Years (Labels) ko short (Sort) karna (e.g., 2024, 2025, 2026)
+let uniqueYears = Object.keys(yearlyOrders).sort();
+let ordersDataForChart = uniqueYears.map(year => yearlyOrders[year]);
+let amountDataForChart = uniqueYears.map(year => yearlyAmount[year]);
+
+// 🌟 YEAR-BY-YEAR DUAL AXIS CHART
+const ctx = document.getElementById("myChart");
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: uniqueYears, // Ab X-Axis par saal (Years) dikhenge!
+        datasets: [
+            {
+                label: 'Total Orders',
+                data: ordersDataForChart,
+                backgroundColor: 'rgba(54, 162, 235, 0.7)', // Blue Bar
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1,
+                yAxisID: 'yOrders',
+            },
+            {
+                label: 'Total Amount (₹)',
+                data: amountDataForChart,
+                backgroundColor: 'rgba(40, 167, 69, 0.7)', // Green Bar
+                borderColor: 'rgba(40, 167, 69, 1)',
+                borderWidth: 1,
+                yAxisID: 'yAmount',
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            yOrders: {
+                type: 'linear',
+                position: 'left',
+                title: { display: true, text: 'Orders Count' },
+                ticks: { beginAtZero: true, stepSize: 1 }
+            },
+            yAmount: {
+                type: 'linear',
+                position: 'right',
+                title: { display: true, text: 'Amount in ₹' },
+                grid: { drawOnChartArea: false },
+                ticks: { beginAtZero: true }
+            }
+        }
+    }
+});
+
+// Product add karte waqt current date auto-save hoti hai
+function addCart(name, price){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({
+        name: name,
+        price: price,
+        date: new Date().toLocaleString() // Yeh automatic saal ko record kar lega
+    });
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Product Added To Cart");
+    location.reload();
+}
+</script>
+
+</script>
+
+</body>
+</html>

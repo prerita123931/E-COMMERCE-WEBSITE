@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - PS MART</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+body{
+    height:100vh;
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    padding-right:80px;
+    background:url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbcId1LjpHjDzAMlc9KkphSEFvm11fV81KfCi30ee1tg&s=10");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+/* ✅ CSS Class ko login-box kar diya gaya hai */
+.login-box{
+    width:400px;
+    padding:35px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.3);
+    box-shadow:0 8px 32px rgba(0,0,0,0.35);
+}
+.login-box h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#fff;
+    font-size:30px;
+}
+.input-group{
+    margin-bottom:18px;
+}
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    color:#fff;
+    font-weight:bold;
+}
+.input-group input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.4);
+    background:rgba(255,255,255,0.2);
+    color:#fff;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+}
+.input-group input::placeholder{
+    color:#eee;
+}
+.input-group input:focus{
+    border-color:#00c6ff;
+    box-shadow:0 0 10px rgba(0,198,255,.5);
+}
+button{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,114,255,.5);
+}
+/* ✅ CSS Class ko HTML ke mutabik signup-link kar diya hai */
+.signup-link{
+    text-align:center;
+    margin-top:20px;
+    color:white;
+    font-size:15px;
+}
+.signup-link a{
+    color:#00c6ff;
+    text-decoration:none;
+    font-weight:bold;
+}
+.signup-link a:hover{
+    text-decoration:underline;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    body{
+        justify-content:center;
+        padding:20px;
+        background-position:center;
+    }
+    .login-box{
+        width:100%;
+        max-width:380px;
+    }
+}
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>PS MART Login</h2>
+
+    <form id="loginForm">
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="password" required>
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="signup-link">
+        Don't have an account? <a href="signup.html">Signup</a>
+    </div>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    try{
+        const response = await fetch("http://localhost:3000/login", {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({ email, password })
+        });
+
+        const data = await response.text();
+        alert(data);
+
+        // trim() aur toLowerCase() lagane se match hone me galti nahi hoti
+        if(data.trim().toLowerCase() === "login success"){
+            window.location.href = "index.html";
+        }
+
+    }catch(error){
+        alert("Server Error: connection nahi ho paya");
+        console.log(error);
+    }
+});
+</script>
+
+</body>
+</html>

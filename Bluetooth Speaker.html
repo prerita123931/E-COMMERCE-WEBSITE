@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bluetooth Speaker Details</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    padding: 30px;
+    background: pink;
+}
+
+.product{
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+img{
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+input, textarea{
+    width: 95%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+select {
+    padding: 10px;
+    font-size: 16px;
+    width: 100%;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+}
+
+button{
+    padding: 10px 15px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+    border: none;
+}
+
+.cart-btn {
+    background: #28a745;
+    color: white;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+#reviewList {
+    margin-top: 15px;
+}
+.flex-options {
+    display: flex;
+    gap: 15px;
+}
+.flex-options div {
+    flex: 1;
+}
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<div class="product">
+
+    <!-- Bluetooth Speaker ki working Unsplash image -->
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPXzRTYUjxh2gvdknydn2ISu1dtylmx_o7KeXnjVMAdg&s=10" alt="Bluetooth Speaker">
+
+    <h2>Portable Wireless Bluetooth Speaker</h2>
+
+    <h3>₹1,800</h3>
+
+    <p>
+        Bring your music to life with this Portable Wireless Bluetooth Speaker. 
+        Delivering crystal-clear sound with punchy bass and up to 20 hours of continuous playtime, 
+        it is perfect for parties, outdoor adventures, or room listening. 
+        It features rugged durability, easy controls, and seamless TWS multi-speaker pairing.
+    </p>
+
+    <h3>Product Details</h3>
+    <ul>
+        <li><strong>Brand:</strong> Prerita Shrivastava Electronics</li>
+        <li><strong>Type:</strong> Portable Wireless Speaker</li>
+        <li><strong>Sound Output:</strong> 16W Bass Boosted</li>
+        <li><strong>Battery Life:</strong> Up to 20 Hours</li>
+        <li><strong>Connectivity:</strong> Bluetooth 5.3, AUX, SD Card</li>
+        <li><strong>Country of Origin:</strong> India</li>
+    </ul>
+
+    <!-- 🌟 रंग और क्वांटिटी दोनों के ऑप्शंस -->
+    <div class="flex-options">
+        <div>
+            <!-- Aapke bataye gaye saare rang yahan add kar diye hain -->
+            <label for="colorSelect"><strong>Select Color (रंग चुनें):</strong></label>
+            <select id="colorSelect">
+                <option value="Yellow">Bright Yellow</option>
+                <option value="Green">Mint Green</option>
+                <option value="Blue" selected>Sky Blue</option>
+                <option value="Navy Blue">Navy Blue</option>
+            </select>
+        </div>
+        <div>
+            <label for="quantitySelect"><strong>Quantity (मात्रा):</strong></label>
+            <select id="quantitySelect">
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </div>
+    </div>
+
+    <p style="color: green; font-weight: bold;"><strong>✔ In Stock</strong></p>
+    <p style="color: yellow; font-weight: bold;"><strong>✔ In Stock</strong></p>
+    <p style="color: navy; font-weight: bold;"><strong>✔ In Stock</strong></p>
+    <p style="color: rgb(0, 140, 255); font-weight: bold;"><strong>✔ In Stock</strong></p>
+    <p>Available in all colors. Ships within 24 hours.</p>
+
+    <h3>Key Features</h3>
+    <ul>
+        <li>✔ 16W powerful stereo sound with deep bass</li>
+        <li>✔ Long-lasting battery with Type-C fast charging</li>
+        <li>✔ IPX7 Waterproof design for pool and outdoor parties</li>
+        <li>✔ TWS feature to connect two speakers together</li>
+        <li>✔ Built-in microphone for hands-free calling</li>
+    </ul>
+
+    <h3>Product Specification</h3>
+    <table border="1" cellpadding="10" style="width:100%; border-collapse:collapse; text-align: center;">
+        <tr><td>Speaker Type</td><td>Wireless / Outdoor</td></tr>
+        <tr><td>Bluetooth Version</td><td>Bluetooth 5.3 (10m range)</td></tr>
+        <tr><td>Battery Capacity</td><td>2400 mAh</td></tr>
+        <tr><td>Charging Time</td><td>2.5 Hours</td></tr>
+        <tr><td>Waterproof Rating</td><td>IPX7 Certified</td></tr>
+        <tr><td>Warranty</td><td>1 Year Manufacturer Warranty</td></tr>
+    </table>
+
+    <h3>Customer Rating</h3>
+    <p>⭐⭐⭐⭐⭐ (4.6/5)</p>
+
+    <h3>Customer Reviews</h3>
+    <p><strong>Vikram Singh</strong> ⭐⭐⭐⭐⭐</p>
+    <p>Sound is very loud and clear for this price range. Bass is also surprisingly good for a small speaker!</p>
+    <p><strong>Nisha Patel</strong> ⭐⭐⭐⭐☆</p>
+    <p>The battery backup is excellent and it is truly waterproof. Navy Blue color looks premium.</p>
+
+    <!-- Live customer review box -->
+    <div id="reviewList"></div>
+
+    <input type="text" id="userName" placeholder="Your Name">
+    <br><br>
+    <textarea id="reviewInput" placeholder="Write your review" rows="3"></textarea>
+    <br>
+    <button style="background:#007bff; color:white;" onclick="saveReview()">Submit Review</button>
+
+    <h3>Delivery Information</h3>
+    <p>🚚 Free Fast Delivery within 2-4 business days</p>
+    <p>🔄 Easy Return available within 7 days</p>
+
+    <!-- कार्ट बटन -->
+    <button class="cart-btn" onclick="bookOrder('Portable Bluetooth Speaker')">🛒 Add To Cart / Book Order</button>
+</div>
+
+<script>
+loadReviews();
+
+function bookOrder(productName){
+    let selectedColor = document.getElementById("colorSelect").value;
+    let selectedQty = document.getElementById("quantitySelect").value;
+
+    fetch("http://localhost:3000/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            product_name: productName,
+            size: selectedColor,  // Color ko size parameter me bhej rahe hain
+            quantity: selectedQty  
+        })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message))
+    .catch(err => { console.error(err); alert("Order failed"); });
+}
+
+function saveReview(){
+    let name = document.getElementById("userName").value;
+    let review = document.getElementById("reviewInput").value;
+
+    if(name === "" || review === ""){
+        alert("Please enter your name and review");
+        return;
+    }
+
+    // Bluetooth Speaker ke liye alag local storage key (speakerReviews) use ki hai
+    let reviews = JSON.parse(localStorage.getItem("speakerReviews")) || [];
+    reviews.push({ name:name, review:review });
+    localStorage.setItem("speakerReviews", JSON.stringify(reviews));
+
+    document.getElementById("userName").value = "";
+    document.getElementById("reviewInput").value = "";
+    loadReviews();
+}
+
+function loadReviews(){
+    let reviews = JSON.parse(localStorage.getItem("speakerReviews")) || [];
+    let box = document.getElementById("reviewList");
+    if(!box) return;
+    box.innerHTML = "";
+
+    reviews.forEach(item => {
+        box.innerHTML += `
+        <div style="background:#f4f4f4; padding:10px; margin:10px 0; border-radius:8px; color: black;">
+            <strong>${item.name}</strong><br>
+            ⭐⭐⭐⭐⭐<br>
+            ${item.review}
+        </div>
+        `;
+    });
+}
+</script>
+</body>
+</html>

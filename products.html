@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products - PS MART</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f4f4;
+    margin:0;
+}
+
+header{
+    background:#222;
+    color:white;
+    padding:15px;
+    text-align:center;
+    position: relative;
+}
+
+.view-wishlist-btn {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    background: #ff4757;
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.search-bar{
+    text-align:center;
+    margin:20px;
+}
+
+.search-bar input{
+    width:50%;
+    padding:10px;
+    font-size:16px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+button{
+    padding:10px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight: bold;
+}
+
+.wishlist{
+    background:pink;
+}
+
+.cart{
+    background:#28a745;
+    color:white;
+}
+
+.info{
+    background:#007bff;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>PS MART PRODUCTS</h1>
+    <!-- ऊपर कोने में विशलिस्ट पेज पर जाने के लिए एक बटन -->
+    <a href="wishlist.html" class="view-wishlist-btn">❤️ Go to Wishlist</a>
+</header>
+
+<div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search Products..." onkeyup="searchProducts()">
+</div>
+
+<div class="products">
+
+    <div class="card">
+        <img src="Screenshot (43).png" alt="Basmati Rice">
+        <h3>Basmati Rice</h3>
+        <p class="price">₹500</p>
+        <button class="wishlist" onclick="addWishlist('Basmati Rice', 500, 'Screenshot (43).png')">
+        Wishlist
+        </button>
+        <button class="cart" onclick="bookOrder('Basmati Rice')">
+        Add To Cart
+        </button>
+        <button class="info" onclick="window.location.href='basmati rice.html'">
+        Information
+        </button>
+    </div>
+
+    <div class="card">
+        <img src="Screenshot (44).png" alt="oil">
+        <h3>Pure Sunflower oil</h3>
+        <p class="price">₹1000</p>
+        <button class="wishlist" onclick="addWishlist('Pure Sunflower oil', 1000, 'Screenshot (44).png')">
+        Wishlist
+        </button>
+        <button class="cart" onclick="bookOrder('Pure Sunflower oil')">
+        Add To Cart
+        </button>
+        <button class="info" onclick="window.location.href='Pure Sunflower Oil.html'">
+        Information
+        </button>
+    </div>
+    <div class="card">
+        <img src="https://cdn.britannica.com/73/239573-050-E9A4DB36/sugar-cubes.jpg" alt="Sugar">
+        <h3>Sugar</h3>
+        <p class="price">₹60</p>
+        <button class="wishlist" onclick="addWishlist('Sugar', 60, 'https://cdn.britannica.com/73/239573-050-E9A4DB36/sugar-cubes.jpg')">Wishlist ❤️</button>
+        <button class="cart" onclick="bookOrder('Sugar', 60, 'https://cdn.britannica.com/73/239573-050-E9A4DB36/sugar-cubes.jpg')">Add To Cart 🛒</button>
+        <button class="info" onclick="window.location.href='Sugar.html'">Information</button>
+    </div>
+
+    <div class="card">
+        <img src="Screenshot (45).png" alt="wheat">
+        <h3>Pure wheat flour</h3>
+         <p class="price">₹450</p>
+        <button class="wishlist" onclick="addWishlist('Pure wheat flour', 450, 'Screenshot (45).png')">
+        Wishlist
+        </button>
+        <button class="cart" onclick="bookOrder('Pure wheat flour')">
+        Add To Cart
+        </button>
+        <button class="info" onclick="window.location.href='Pure Wheat flour.html'">
+        Information
+        </button>
+    </div>
+
+    <div class="card">
+        <img src="Screenshot (46).png" alt="shirt">
+        <h3>Casual Cotton Shirt</h3>
+        <p class="price">₹700</p>
+        <button class="wishlist" onclick="addWishlist('Casual Cotton Shirt', 700, 'Screenshot (46).png')">
+        Wishlist
+        </button>
+        <button class="cart" onclick="bookOrder('Casual Cotton Shirt')">
+        Add To Cart
+        </button>
+        <button class="info" onclick="window.location.href='Casual Cotton Shirt.html'">
+        Information
+        </button>
+    </div>
+
+    <div class="card">
+        <img src="Screenshot (47).png" alt="jeans">
+        <h3>Slim Fit Denim Jeans</h3>
+        <p class="price">₹700</p>
+        <button class="wishlist" onclick="addWishlist('Slim Fit Denim Jeans', 700, 'Screenshot (47).png')">
+        Wishlist
+        </button>
+        <button class="cart" onclick="bookOrder('Slim Fit Denim Jeans')">
+        Add To Cart
+        </button>
+        <button class="info" onclick="window.location.href='Slim Fit Denim Jeans.html'">
+        Information
+        </button>
+    </div>
+
+    <div class="card">
+        <img src="Screenshot (48).png" alt="kurti">
+        <h3>Ethnic Kurti Set</h3>
+         <p class="price">₹4000</p>
+        <button class="wishlist" onclick="addWishlist('Ethnic Kurti Set', 1200, 'Screenshot (48).png')">
+        Wishlist
+        </button>
+        <button class="cart" onclick="bookOrder('Ethnic Kurti Set')">
+        Add To Cart
+        </button>
+        <button class="info" onclick="window.location.href='Ethnic Kurti Set.html'">
+        Information
+        </button>
+    </div>
+
+    <div class="card">
+        <img src="Screenshot (49).png" alt="top">
+        <h3>Floral Summer Top</h3>
+         <p class="price">₹550</p>
+        <button class="wishlist" onclick="addWishlist('Floral Summer Top', 550, 'Screenshot (49).png')">
+        Wishlist
+        </button>
+        <button class="cart" onclick="bookOrder('Floral Summer Top')">
+        Add To Cart
+        </button>
+        <button class="info" onclick="window.location.href='Floral Summer Top.html'">
+        Information
+        </button>
+    </div>
+
+    <div class="card">
+        <img src="headphone.jpg" alt="headphone">
+        <h3>Wireless headphone</h3>
+        <p class="price">₹1499</p>
+        <button class="wishlist" onclick="addWishlist('Wireless headphone', 1499, 'headphone.jpg')">
+        Wishlist
+        </button>
+        <button class="cart" onclick="bookOrder('Wireless headphone')">
+        Add To Cart
+        </button>
+        <button class="info" onclick="window.location.href='wireless headphone.html'">
+        Information
+        </button>
+    </div>
+    <div class="card">
+        <img src="https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg?auto=compress&cs=tinysrgb&w=600">
+
+        <h3>Smart Watch</h3>
+
+        <p class="price">₹3,000</p>
+        <button class="wishlist" onclick="addWishlist('Smart Watch',3000, 'https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg?auto=compress&cs=tinysrgb&w=600')">
+        Wishlist
+        </button>
+
+        <button class="cart"
+        onclick="bookOrder('Smart Watch')">
+        Add To Cart
+        </button>
+
+        <button class="info" onclick="window.location.href='Smart Watch.html'">
+        Information
+        </button>
+    </div>
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPXzRTYUjxh2gvdknydn2ISu1dtylmx_o7KeXnjVMAdg&s=10">
+
+        <h3>Bluetooth Speaker</h3>
+
+        <p class="price">₹1,800</p>
+        <button class="wishlist" onclick="addWishlist('Bluetooth Speaker',1800 , 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPXzRTYUjxh2gvdknydn2ISu1dtylmx_o7KeXnjVMAdg&s=10')">
+        Wishlist
+        </button>
+
+        <button class="cart"
+        onclick="bookOrder('Bluetooth Speaker')">
+        Add To Cart
+        </button>
+
+        <button class="info" onclick="window.location.href='Bluetooth Speaker.html'">
+        Information
+        </button>
+    </div>
+    <div class="card">
+        <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRGqnaFdxq0h7hYxL9NtZHkUZAbEWIW6af4HCK_JxRpmr_K8MhH__E5l4zbVCommqKH0E6m0TQigUI-FJRv9NcEqR-4jMV19LUMToX1xyI&usqp=CAc">
+
+        <h3>Power Bank</h3>
+
+        <p class="price">₹1,200</p>
+        <button class="wishlist" onclick="addWishlist('Power Bank', 1200, 'https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRGqnaFdxq0h7hYxL9NtZHkUZAbEWIW6af4HCK_JxRpmr_K8MhH__E5l4zbVCommqKH0E6m0TQigUI-FJRv9NcEqR-4jMV19LUMToX1xyI&usqp=CAc')">
+        Wishlist
+        </button>
+
+        <button class="cart"
+        onclick="bookOrder('Power Bank')">
+        Add To Cart
+        </button>
+
+        <button class="info" onclick="window.location.href='Power Bank.html'">
+        Information
+        </button>
+    </div>
+    <div class="card">
+        <img src="Screenshot (50).png" alt="Microwave">
+        <h3>Microwave Oven</h3>
+        <p class="price">₹5000</p>
+        <button class="wishlist" onclick="addWishlist('Microwave Oven', 5000, 'Screenshot (50).png')">
+        Wishlist
+        </button>
+        <button class="cart" onclick="bookOrder('Microwave Oven')">
+        Add To Cart
+        </button>
+        <button class="info" onclick="window.location.href='Microwave Oven.html'">
+        Information
+        </button>
+         <p id="stock1"></p>
+         <button id="cartBtn1"
+         onclick="addToCart('Microwave Oven',6000,1)">
+         Add To Cart
+        </button>
+    </div>
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDHy-7zsO3aiIDyDnFUQBcMT_SlTMdZvswm5M4MFQX_A&s=10" alt="Kettle">
+
+        <h3>Electric Kettle</h3>
+
+        <p class="price">₹900</p>
+
+        <button class="wishlist"
+        onclick="addWishlist('Electric Kettle',900,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDHy-7zsO3aiIDyDnFUQBcMT_SlTMdZvswm5M4MFQX_A&s=10')">
+        Wishlist
+        </button>
+
+        <button class="cart"
+        onclick="bookOrder('Electric Kettle')">
+        Add To Cart
+        </button>
+        <button class="info"
+        onclick="window.location.href='Kettle.html'">
+        Information
+        </button>
+    </div>
+
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfIVGCGv9S6M_LFZF99Jyxy7_f-wxgeWY6hP09Lr95ow&s=10" alt="Mixer">
+
+        <h3>Mixer Grinder</h3>
+
+        <p class="price">₹2500</p>
+
+        <button class="wishlist"
+        onclick="addWishlist('Mixer Grinder',2500,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfIVGCGv9S6M_LFZF99Jyxy7_f-wxgeWY6hP09Lr95ow&s=10')">
+        Wishlist
+        </button>
+
+        <button class="cart"
+        onclick="bookOrder('Mixer Grinder')">
+        Add To Cart
+        </button>
+        <button class="info"
+        onclick="window.location.href='Mixer Grinder.html'">
+        Information
+        </button>
+    </div>
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3qkUVnai6frj16sLGQs12SiZ_Pa65w2GIboqgdrN2Fw&s=10" alt="Induction">
+
+        <h3>Induction Cooktop</h3>
+
+        <p class="price">₹2200</p>
+
+        <button class="wishlist"
+        onclick="addWishlist('Induction Cooktop',2200,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3qkUVnai6frj16sLGQs12SiZ_Pa65w2GIboqgdrN2Fw&s=10')">
+        Wishlist
+        </button>
+        <button class="cart"
+        onclick="bookOrder('Induction Cooktop')">
+        Add To Cart
+        </button>
+        <button class="info"
+        onclick="window.location.href='Mixer Grinder.html'">
+        Information
+        </button>
+    </div>
+
+</div>
+
+<script>
+    function addWishlist(name, price, image) {
+        let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+        let exists = wishlist.some(item => item.name === name);
+        if (!exists) {
+            wishlist.push({
+                name: name,
+                price: price,
+                image: image
+            });
+            localStorage.setItem("wishlist", JSON.stringify(wishlist));
+            alert(name + " Added To Wishlist ❤️");
+        } else {
+            alert("This product is already in your wishlist!");
+        }
+    }
+
+    // 2. सर्च फ़ंक्शन
+    function searchProducts() {
+        let input = document.getElementById("searchInput").value.toLowerCase();
+        let cards = document.querySelectorAll(".card");
+        cards.forEach(card => {
+            let productName = card.querySelector("h3").textContent.toLowerCase();
+            if(productName.includes(input)){
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    }
+    function bookOrder(productName){
+        fetch("http://localhost:3000/order",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                product_name:productName
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert(data.message);
+        })
+        .catch(err => {
+            console.log(err);
+            alert("Order failed");
+        });
+    }
+
+let products = {
+
+    1:{
+        name:"Microwave Oven",
+        stock:5
+    }
+
+};
+
+showStock();
+
+function showStock(){
+
+    let stock =
+    products[1].stock;
+
+    let stockText =
+    document.getElementById("stock1");
+
+    let cartBtn =
+    document.getElementById("cartBtn1");
+
+    if(stock > 0){
+
+        stockText.innerHTML =
+        "⚠️ Only " + stock + " items left!";
+
+        stockText.style.color = "orange";
+
+    }
+
+    if(stock == 0){
+
+        stockText.innerHTML =
+        "❌ Out Of Stock";
+
+        stockText.style.color = "red";
+
+        cartBtn.disabled = true;
+
+        cartBtn.innerHTML =
+        "Out Of Stock";
+    }
+}
+
+function addToCart(name,price,id){
+
+    if(products[id].stock <= 0){
+        return;
+    }
+
+    products[id].stock--;
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart"))
+    || [];
+
+    cart.push({
+        name:name,
+        price:price,
+        date:new Date().toLocaleString()
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Product Added To Cart");
+
+    showStock();
+}
+</script>
+
+</body>
+</html>

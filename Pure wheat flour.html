@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    padding:30px;
+    background:pink;
+}
+
+.product{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+img{
+    width:100%;
+    max-height:350px;
+    object-fit:cover;
+    border-radius: 8px;
+}
+
+button{
+    padding:10px 15px;
+    margin:5px 0;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.cart-btn {
+    background:#28a745;
+    color:white;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+select {
+    padding: 8px;
+    font-size: 16px;
+    width: 100%;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+input, textarea {
+    width: 95%;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#reviewList {
+    margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<div class="product">
+
+    <img src="Screenshot (45).png" alt="Wheat">
+
+    <h2>Basmati Atta</h2>
+
+    <h3>₹450 (Base Price)</h3>
+
+    <!-- 🌟 वजन (Weight) चुनने का विकल्प -->
+    <label for="weightSelect"><strong>Select Weight (वजन चुनें):</strong></label>
+    <select id="weightSelect">
+        <option value="1 kg">1 kg</option>
+        <option value="5 kg" selected>5 kg</option>
+        <option value="10 kg">10 kg</option>
+    </select>
+
+    <p>
+        Premium quality Wheat Flour. Fresh and healthy. Perfect for daily meals and roti.
+    </p>
+    
+    <h3>Product Details</h3>
+    <ul>
+        <li><strong>Brand:</strong> Prerita Shrivastava Grocery</li>
+        <li><strong>Type:</strong> Whole Wheat Flour (Atta)</li>
+        <li><strong>Packaging:</strong> Hygienically Sealed Pack</li>
+        <li><strong>Shelf Life:</strong> 6 Months</li>
+        <li><strong>Country of Origin:</strong> India</li>
+    </ul>
+
+    <h3>Key Features</h3>
+    <ul>
+        <li>✔ Made from 100% premium wheat grains</li>
+        <li>✔ Rich in dietary fiber and nutrients</li>
+        <li>✔ Produces soft and fluffy rotis</li>
+        <li>✔ No artificial colors or preservatives</li>
+        <li>✔ Hygienically processed and packed</li>
+    </ul>
+
+    <h3>Nutritional Information (Per 100g)</h3>
+    <table border="1" cellpadding="10" style="width:100%; border-collapse:collapse;">
+        <tr><td>Energy</td><td>340 kcal</td></tr>
+        <tr><td>Carbohydrates</td><td>72 g</td></tr>
+        <tr><td>Protein</td><td>12 g</td></tr>
+        <tr><td>Dietary Fiber</td><td>10 g</td></tr>
+        <tr><td>Fat</td><td>1.5 g</td></tr>
+    </table>
+
+    <h3>Customer Rating</h3>
+    <p>⭐⭐⭐⭐⭐ (4.8/5)</p>
+
+    <h3>Customer Reviews</h3>
+    <p><strong>Neha Gupta</strong> ⭐⭐⭐⭐⭐</p>
+    <p>Excellent quality atta. Rotis become very soft and tasty.</p>
+    <p><strong>Rakesh Kumar</strong> ⭐⭐⭐⭐⭐</p>
+    <p>Fresh product with good packaging. Highly recommended for daily use.</p>
+
+    <!-- नया कस्टमर रिव्यू बॉक्स -->
+    <div id="reviewList"></div>
+
+    <input type="text" id="userName" placeholder="Your Name">
+    <textarea id="reviewInput" placeholder="Write your review" rows="3"></textarea>
+    <button style="background:#007bff; color:white;" onclick="saveReview()">Submit Review</button>
+
+    <h3>Delivery Information</h3>
+    <p>🚚 Free Delivery within 2-4 business days</p>
+    <p>🔄 Easy Return available within 7 days</p>
+
+    <!-- 🌟 सुधार: यहाँ bookOrder फ़ंक्शन को बटन पर सही वजन वैल्यू के साथ जोड़ा गया है -->
+    <button class="cart-btn" onclick="bookOrder('Basmati Atta')">🛒 Add To Cart / Book Order</button>
+</div>
+
+<script>
+loadReviews();
+
+// 🌟 ऑर्डर बुक करने का नया फ़ंक्शन जो चुने हुए वजन को सर्वर पर भेजेगा
+function bookOrder(productName){
+    let selectedWeight = document.getElementById("weightSelect").value;
+
+    fetch("http://localhost:3000/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            product_name: productName,
+            weight: selectedWeight // यह वैल्यू सीधे आपके MySQL डेटाबेस के 'weight' कॉलम में जाएगी
+        })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message))
+    .catch(err => { console.error(err); alert("Order failed"); });
+}
+
+function saveReview(){
+    let name = document.getElementById("userName").value;
+    let review = document.getElementById("reviewInput").value;
+    if(!name || !review) { alert("Please fill both fields"); return; }
+
+    // सुधार: आटा के लिए अलग लोकल स्टोरेज की (attaReviews) का उपयोग किया गया ताकि मिक्स न हो
+    let reviews = JSON.parse(localStorage.getItem("attaReviews")) || [];
+    reviews.push({ name: name, review: review });
+    localStorage.setItem("attaReviews", JSON.stringify(reviews));
+    
+    document.getElementById("userName").value = "";
+    document.getElementById("reviewInput").value = "";
+    loadReviews();
+}
+
+function loadReviews(){
+    let reviews = JSON.parse(localStorage.getItem("attaReviews")) || [];
+    let box = document.getElementById("reviewList");
+    if(!box) return;
+    box.innerHTML="";
+    reviews.forEach(item => {
+        box.innerHTML += `
+        <div style="background:#f4f4f4; padding:10px; margin:5px 0; border-radius:5px; color: black;">
+            <strong>${item.name}</strong><br>${item.review}
+        </div>`;
+    });
+}
+</script>
+</body>
+</html>

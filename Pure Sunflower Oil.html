@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    padding:30px;
+    background:pink;
+}
+
+.product{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+img{
+    width:100%;
+    max-height:350px;
+    object-fit:cover;
+    border-radius: 8px;
+}
+
+button{
+    padding:10px 15px;
+    margin:5px 0;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.cart-btn {
+    background:#28a745;
+    color:white;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+select {
+    padding: 8px;
+    font-size: 16px;
+    width: 100%;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+input, textarea {
+    width: 95%;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#reviewList {
+    margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<div class="product">
+
+    <img src="Screenshot (44).png" alt="Oil">
+
+    <h2>Pure Sunflower Oil</h2>
+
+    <h3>₹1000 (Base Price)</h3>
+
+    <!-- 🌟 मात्रा (Quantity/Weight) चुनने का विकल्प -->
+    <label for="quantitySelect"><strong>Select Quantity (मात्रा चुनें):</strong></label>
+    <select id="quantitySelect">
+        <option value="1 Liter" selected>1 Liter</option>
+        <option value="2 Liter">2 Liter</option>
+        <option value="5 Liter">5 Liter</option>
+    </select>
+
+    <p>
+        Premium quality oil. healthy oil. Perfect for daily uses.
+    </p>
+    
+    <h3>Product Details</h3>
+    <ul>
+        <li><strong>Brand:</strong> Prerita Shrivastava Grocery</li>
+        <li><strong>Type:</strong> Refined Sunflower Oil</li>
+        <li><strong>Packaging:</strong> Plastic Bottle / Can</li>
+        <li><strong>Shelf Life:</strong> 12 Months</li>
+        <li><strong>Country of Origin:</strong> India</li>
+    </ul>
+
+    <h3>Key Features</h3>
+    <ul>
+        <li>✔ Made from high-quality sunflower seeds</li>
+        <li>✔ Rich in Vitamin E</li>
+        <li>✔ Light texture and mild flavor</li>
+        <li>✔ Suitable for frying, sautéing, and cooking</li>
+        <li>✔ Hygienically processed and packed</li>
+    </ul>
+
+    <h3>Nutritional Information (Per 100ml)</h3>
+    <table border="1" cellpadding="10" style="width:100%; border-collapse:collapse;">
+        <tr><td>Energy</td><td>884 kcal</td></tr>
+        <tr><td>Total Fat</td><td>100 g</td></tr>
+        <tr><td>Saturated Fat</td><td>10 g</td></tr>
+        <tr><td>Vitamin E</td><td>41 mg</td></tr>
+    </table>
+
+    <h3>Customer Rating</h3>
+    <p>⭐⭐⭐⭐⭐ (4.7/5)</p>
+
+    <h3>Customer Reviews</h3>
+    <p><strong>Anjali Verma</strong> ⭐⭐⭐⭐⭐</p>
+    <p>Very good quality oil with a light taste. Perfect for daily cooking.</p>
+    <p><strong>Vikas Singh</strong> ⭐⭐⭐⭐☆</p>
+    <p>Healthy and fresh. The packaging was excellent.</p>
+
+    <!-- नया कस्टमर रिव्यू बॉक्स -->
+    <div id="reviewList"></div>
+
+    <input type="text" id="userName" placeholder="Your Name">
+    <textarea id="reviewInput" placeholder="Write your review" rows="3"></textarea>
+    <button style="background:#007bff; color:white;" onclick="saveReview()">Submit Review</button>
+
+    <h3>Delivery Information</h3>
+    <p>🚚 Free Delivery within 2-4 business days</p>
+    <p>🔄 Easy Return available within 7 days</p>
+
+    <!-- 🌟 सुधार: यहाँ bookOrder फ़ंक्शन को बटन पर सही मात्रा के साथ जोड़ा गया है -->
+    <button class="cart-btn" onclick="bookOrder('Pure Sunflower Oil')">🛒 Add To Cart / Book Order</button>
+</div>
+
+<script>
+loadReviews();
+
+// 🌟 ऑर्डर बुक करने का नया फ़ंक्शन जो चुनी गई मात्रा (weight) को सर्वर पर भेजेगा
+function bookOrder(productName){
+    let selectedQuantity = document.getElementById("quantitySelect").value;
+
+    fetch("http://localhost:3000/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            product_name: productName,
+            weight: selectedQuantity // चावल वाले कोड की तरह यहाँ भी मात्रा को 'weight' कॉलम में ही भेजा जा रहा है
+        })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message))
+    .catch(err => { console.error(err); alert("Order failed"); });
+}
+
+function saveReview(){
+    let name = document.getElementById("userName").value;
+    let review = document.getElementById("reviewInput").value;
+    if(!name || !review) { alert("Please fill both fields"); return; }
+
+    // सुधार: तेल के लिए अलग लोकल स्टोरेज की (oilReviews) का उपयोग किया गया
+    let reviews = JSON.parse(localStorage.getItem("oilReviews")) || [];
+    reviews.push({ name: name, review: review });
+    localStorage.setItem("oilReviews", JSON.stringify(reviews));
+    
+    document.getElementById("userName").value = "";
+    document.getElementById("reviewInput").value = "";
+    loadReviews();
+}
+
+function loadReviews(){
+    let reviews = JSON.parse(localStorage.getItem("oilReviews")) || [];
+    let box = document.getElementById("reviewList");
+    if(!box) return;
+    box.innerHTML="";
+    reviews.forEach(item => {
+        box.innerHTML += `
+        <div style="background:#f4f4f4; padding:10px; margin:5px 0; border-radius:5px; color: black;">
+            <strong>${item.name}</strong><br>${item.review}
+        </div>`;
+    });
+}
+</script>
+</body>
+</html>

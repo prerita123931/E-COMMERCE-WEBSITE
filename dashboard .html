@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - PS MART</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    padding:20px;
+
+    background:url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsl3hxw9ThHdVFurw6gT-bfMu9VT1wJkw0KxZmGvCN2w&s=10");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+.container{
+    background:rgba(255,255,255,0.95);
+    padding:20px;
+    border-radius:15px;
+    max-width:1100px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#222;
+}
+
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#222;
+    color:white;
+}
+
+button{
+    background:red;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    cursor:pointer;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #cc0000;
+}
+
+select {
+    padding: 6px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<h1>PS MART Orders Dashboard</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Product Name</th>
+            <!-- 🌟 नए कॉलम्स जोड़े गए -->
+            <th>Size</th> 
+            <th>Weight / Qty (Groceries)</th> 
+            <th>Quantity (Pcs)</th> 
+            <th>Payment Method</th> 
+            <th>Payment Status</th> 
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody id="ordersTable">
+        <!-- डेटा जावास्क्रिप्ट के ज़रिए यहाँ लोड होगा -->
+    </tbody>
+</table>
+
+<script>
+// पेज लोड होते ही ऑर्डर्स मंगवाएं
+loadOrders();
+
+function loadOrders() {
+    fetch("http://localhost:3000/orders")
+    .then(res => {
+        if (!res.ok) {
+            throw new Error("Server returned an error");
+        }
+        return res.json();
+    })
+    .then(data => {
+        let table = document.getElementById("ordersTable");
+        table.innerHTML = "";
+
+        if (!data || data.length === 0) {
+            // कॉलम की संख्या अब 8 हो गई है, इसलिए colspan="8" किया गया
+            table.innerHTML = `<tr><td colspan="8">No orders found 📦</td></tr>`;
+            return;
+        }
+
+        data.forEach(order => {
+            let orderId = order.id || order._id; 
+            let method = order.payment_method || 'Not Selected'; 
+            
+            // 🌟 खाली वैल्यूज को सही तरीके से डैश (-) दिखाने के लिए वेरिएबल्स
+            let productSize = order.size ? order.size : '-';
+            let productWeight = order.weight ? order.weight : '-';
+            let productQty = order.quantity ? order.quantity : '1'; // डिफ़ॉल्ट 1 पीस
+
+            table.innerHTML += `
+            <tr>
+                <td>${orderId}</td>
+                <td>${order.product_name}</td>
+                
+                <!-- 🌟 नए डेटा सेल्स (td) रेंडर किए गए -->
+                <td><strong>${productSize}</strong></td>
+                <td><strong>${productWeight}</strong></td>
+                <td><strong>${productQty}</strong></td>
+                
+                <td>
+                    <select onchange="updatePaymentMethod('${orderId}', this.value)">
+                        <option value="UPI" ${method === 'UPI' ? 'selected' : ''}>UPI</option>
+                        <option value="Cash on Delivery" ${method === 'Cash on Delivery' ? 'selected' : ''}>Cash on Delivery (COD)</option>
+                        <option value="Net Banking" ${method === 'Net Banking' ? 'selected' : ''}>Net Banking</option>
+                        <option value="Not Selected" ${method === 'Not Selected' ? 'selected' : ''}>Not Selected</option>
+                    </select>
+                </td>
+                <td>
+                    <select onchange="updatePayment('${orderId}', this.value)">
+                        <option value="Pending" ${order.payment_status === 'Pending' ? 'selected' : ''}>Pending</option>
+                        <option value="Paid" ${order.payment_status === 'Paid' ? 'selected' : ''}>Paid</option>
+                    </select>
+                </td>
+                <td>
+                    <button onclick="deleteOrder('${orderId}')">Delete</button>
+                </td>
+            </tr>
+            `;
+        });
+    })
+    .catch(err => {
+        console.error("Error loading orders:", err);
+        document.getElementById("ordersTable").innerHTML = `
+        <tr>
+            <td colspan="8" style="color:red; font-weight:bold; padding:20px;">
+                Unable to connect to Server! ❌ <br>
+                Please make sure your Node.js backend server is running on port 3000.
+            </td>
+        </tr>`;
+    });
+} 
+
+function updatePaymentMethod(id, method){
+    fetch(`http://localhost:3000/payment-method/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ payment_method: method })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message || "Payment method updated!");
+    })
+    .catch(err => {
+        console.error("Error updating payment method:", err);
+        alert("Failed to update payment method.");
+    });
+}
+
+function deleteOrder(id) {
+    if (confirm("Are you sure you want to delete this order?")) {
+        fetch(`http://localhost:3000/order/${id}`, { method: "DELETE" })
+        .then(res => res.json())
+        .then(data => {
+            alert(data.message || "Order deleted successfully!");
+            loadOrders(); 
+        })
+        .catch(err => console.error("Error deleting order:", err));
+    }
+}
+
+function updatePayment(id, status){
+    fetch(`http://localhost:3000/payment/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ payment_status: status })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message || "Payment status updated!");
+    })
+    .catch(err => console.error("Error updating payment:", err));
+}
+</script>
+
+</body>
+</html>

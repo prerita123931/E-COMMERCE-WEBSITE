@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details</title>
+<style>
+body{ font-family:Arial,sans-serif; padding:30px; background:Black; }
+.product{ max-width:600px; margin:auto; background:white; padding:20px; border-radius:10px; }
+img{ width:100%; max-height:350px; object-fit:cover; border-radius: 8px; }
+button{ padding:10px 15px; margin:5px 0; border:none; border-radius:5px; cursor:pointer; font-weight:bold; }
+.cart-btn { background:pink; color:white; width: 100%; font-size: 16px; margin-top: 15px; }
+.weight-select { padding: 8px; font-size: 16px; width: 100%; margin: 10px 0; border-radius: 5px; }
+input, textarea { width: 95%; padding: 10px; margin: 5px 0; border-radius: 5px; border: 1px solid #ccc; }
+#reviewList { margin-top: 15px; }
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<div class="product">
+    <img src="Screenshot (43).png" alt="Rice">
+    <h2>Basmati Rice</h2>
+    <h3>₹500 (Base Price)</h3>
+
+    <!-- 🌟 वजन चुनने का ड्रॉपडाउन विकल्प -->
+    <label HTMLfor="weightSelect"><strong>Select Weight (वजन चुनें):</strong></label>
+    <select id="weightSelect" class="weight-select">
+        <option value="1 kg">1 kg</option>
+        <option value="2 kg">2 kg</option>
+        <option value="5 kg" selected>5 kg</option>
+        <option value="10 kg">10 kg</option>
+    </select>
+
+    <p>Premium quality Basmati Rice. Long grain, fresh and healthy. Perfect for daily meals and biryani.</p>
+
+    <h3>Product Details</h3>
+    <ul>
+        <li><strong>Brand:</strong> Prerita Shrivastava Grocery</li>
+        <li><strong>Type:</strong> Premium Basmati Rice</li>
+        <li><strong>Shelf Life:</strong> 12 Months</li>
+        <li><strong>Packaging Type:</strong> Premium Sealed Pack</li>
+        <li><strong>Country of Origin:</strong> India</li>
+    </ul>
+
+    <h3>Nutritional Information (Per 100g)</h3>
+    <table border="1" cellpadding="10" style="width:100%; border-collapse:collapse;">
+        <tr><td>Energy</td><td>350 kcal</td></tr>
+        <tr><td>Carbohydrates</td><td>78 g</td></tr>
+        <tr><td>Protein</td><td>7 g</td></tr>
+        <tr><td>Fat</td><td>0.5 g</td></tr>
+    </table>
+
+    <h3>Customer Rating</h3>
+    <p>⭐⭐⭐⭐⭐ (4.8/5)</p>
+
+    <h3>Customer Reviews</h3>
+    <!-- सुधार: रिव्यू लोड होने के लिए यह बॉक्स जरूरी था -->
+    <div id="reviewList"></div>
+
+    <input type="text" id="userName" placeholder="Your Name">
+    <textarea id="reviewInput" placeholder="Write your review" rows="3"></textarea>
+    <button style="background:#007bff; color:white;" onclick="saveReview()">Submit Review</button>
+
+    <h3>Delivery Information</h3>
+    <p>🚚 Free Delivery within 2-4 business days</p>
+    <p>🔄 Easy Return available within 7 days</p>
+
+    <!-- 🌟 कार्ट में जोड़ने का बटन (वजन के साथ ऑर्डर बुक करेगा) -->
+    <button class="cart-btn" onclick="bookOrder('Basmati Rice')">🛒 Add To Cart / Book Order</button>
+</div>
+
+<script>
+loadReviews();
+
+// ऑर्डर बुक करने का डायनेमिक फ़ंक्शन जो वजन भी भेजेगा
+function bookOrder(productName) {
+    // सिलेक्टेड वजन की वैल्यू निकालना
+    let selectedWeight = document.getElementById("weightSelect").value;
+
+    fetch("http://localhost:3000/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            product_name: productName,
+            weight: selectedWeight // बैकएंड को वजन भेजा जा रहा है
+        })
+    })
+    .then(res => res.json())
+    .then(data => { alert(data.message); })
+    .catch(err => { console.error(err); alert("Order failed"); });
+}
+
+function saveReview(){
+    let name = document.getElementById("userName").value;
+    let review = document.getElementById("reviewInput").value;
+    if(!name || !review) { alert("Please fill both name and review"); return; }
+
+    let reviews = JSON.parse(localStorage.getItem("riceReviews")) || [];
+    reviews.push({ name: name, review: review });
+    localStorage.setItem("riceReviews", JSON.stringify(reviews));
+    
+    document.getElementById("userName").value = "";
+    document.getElementById("reviewInput").value = "";
+    loadReviews();
+}
+
+function loadReviews(){
+    let reviews = JSON.parse(localStorage.getItem("riceReviews")) || [];
+    let box = document.getElementById("reviewList");
+    box.innerHTML="";
+    reviews.forEach(item => {
+        box.innerHTML += `
+        <div style="background:#f4f4f4; padding:10px; margin:5px 0; border-radius:5px;">
+            <strong>${item.name}</strong><br>${item.review}
+        </div>`;
+    });
+}
+</script>
+</body>
+</html>

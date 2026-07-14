@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details - Sugar</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    padding:30px;
+    background:pink;
+}
+
+.product{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+img{
+    width:100%;
+    max-height:350px;
+    object-fit:cover;
+    border-radius: 8px;
+}
+
+button{
+    padding:10px 15px;
+    margin:5px 0;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.cart-btn {
+    background:#28a745;
+    color:white;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+select {
+    padding: 8px;
+    font-size: 16px;
+    width: 100%;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+input, textarea {
+    width: 95%;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#reviewList {
+    margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<div class="product">
+
+    <!-- Sugar ki sahi image aur details -->
+    <img src="https://cdn.britannica.com/73/239573-050-E9A4DB36/sugar-cubes.jpg" alt="Sugar">
+
+    <h2>Premium Refined Sugar</h2>
+
+    <h3>₹60</h3>
+
+    <p>
+       Enhance the sweetness of your daily life with our Premium Refined Sugar. Sourced from the finest sugarcane fields, it undergoes a hygienic refining process to give you pure, sparkling white crystals. Perfect for your morning tea, coffee, baking needs, and traditional Indian desserts. It dissolves instantly and ensures consistent sweetness in every spoonful. Clean, unadulterated, and securely packed for your family's health.
+    </p>
+
+    <h3>Product Details</h3>
+    <ul>
+        <li><strong>Brand:</strong> PS MART Organics</li>
+        <li><strong>Type:</strong> White Refined Sugar</li>
+        <li><strong>Available Pack Sizes:</strong> 500g, 1kg, 2kg, 5kg</li>
+        <li><strong>Suitable For:</strong> Cooking, Baking & Beverages</li>
+        <li><strong>Purity:</strong> 100% Pure Sugarcane</li>
+        <li><strong>Country of Origin:</strong> India</li>
+    </ul>
+
+    <!-- 🌟 वेट (वज़न) चुनने का ड्रॉपडाउन -->
+    <label for="weight"><strong>Select Pack Size (वज़न चुनें):</strong></label>
+    <select id="weight">
+        <option value="500g">500g</option>
+        <option value="1kg" selected>1kg</option>
+        <option value="2kg">2kg</option>
+        <option value="5kg">5kg</option>
+    </select>
+
+    <h3>Key Features</h3>
+    <ul>
+        <li>✔ 100% Pure and Natural Sugar</li>
+        <li>✔ Sparkling White Crystals</li>
+        <li>✔ Dissolves Instantly in Hot & Cold Liquids</li>
+        <li>✔ Hygienically Packed to Avoid Moisture</li>
+    </ul>
+
+    <h3>Product Specifications</h3>
+    <table border="1" cellpadding="10" style="width:100%; border-collapse:collapse;">
+        <tr><td>Ingredient</td><td>Sugarcane Juice</td></tr>
+        <tr><td>Form</td><td>Crystal/Granules</td></tr>
+        <tr><td>Shelf Life</td><td>24 Months</td></tr>
+        <tr><td>Storage Instructions</td><td>Store in a cool, dry and airtight container</td></tr>
+    </table>
+
+    <h3>Customer Rating</h3>
+    <p>⭐⭐⭐⭐⭐ (4.7/5)</p>
+
+    <h3>Customer Reviews</h3>
+    <p><strong>Aman Verma</strong> ⭐⭐⭐⭐⭐</p>
+    <p>Very clean crystals and no dust particles at all. Best quality sugar!</p>
+    <p><strong>Sneha Gupta</strong> ⭐⭐⭐⭐</p>
+    <p>Dissolves very quickly in cold water too. Packaging was perfectly sealed.</p>
+
+    <!-- नया रिव्यू लोड होने के लिए बॉक्स -->
+    <div id="reviewList"></div>
+
+    <input type="text" id="userName" placeholder="Your Name">
+    <textarea id="reviewInput" placeholder="Write your review" rows="3"></textarea>
+    <button style="background:#007bff; color:white;" onclick="saveReview()">Submit Review</button>
+
+    <h3>Delivery Information</h3>
+    <p>🚚 Free Local Delivery within 24 Hours</p>
+    <p>🔄 Replacement available if seal is broken</p>
+
+    <!-- कार्ट बटन पर bookOrder फ़ंक्शन -->
+    <button class="cart-btn" onclick="bookOrder('Premium Refined Sugar')">🛒 Add To Cart / Book Order</button>
+</div>
+
+<script>
+loadReviews();
+
+// ऑर्डर बुक करने का फ़ंक्शन
+function bookOrder(productName){
+    let selectedSize = document.getElementById("weight").value;
+
+    fetch("http://localhost:3000/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            product_name: productName,
+            size: selectedSize
+        })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message))
+    .catch(err => { console.error(err); alert("Order failed"); });
+}
+
+function saveReview(){
+    let name = document.getElementById("userName").value;
+    let review = document.getElementById("reviewInput").value;
+    if(!name || !review) { alert("Please fill both name and review"); return; }
+
+    // Sugar page ke liye alag local storage key (sugarReviews) use ki hai
+    let reviews = JSON.parse(localStorage.getItem("sugarReviews")) || [];
+    reviews.push({ name: name, review: review });
+    localStorage.setItem("sugarReviews", JSON.stringify(reviews));
+    
+    document.getElementById("userName").value = "";
+    document.getElementById("reviewInput").value = "";
+    loadReviews();
+}
+
+function loadReviews(){
+    let reviews = JSON.parse(localStorage.getItem("sugarReviews")) || [];
+    let box = document.getElementById("reviewList");
+    box.innerHTML="";
+    reviews.forEach(item => {
+        box.innerHTML += `
+        <div style="background:#f4f4f4; padding:10px; margin:5px 0; border-radius:5px; color: black;">
+            <strong>${item.name}</strong><br>${item.review}
+        </div>`;
+    });
+}
+</script>
+
+</body>
+</html>
